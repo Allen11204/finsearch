@@ -1,0 +1,6 @@
+Redis cache latency (api/cache.py), measured 2026-12-08 with curl against the running API.
+Machine: Windows 11 laptop, 16 GB RAM, CPU only, qwen3:8b, 150 passages. One run each.
+
+Request                                                   Cache MISS    Cache HIT
+GET  /search?method=rerank "Did medical costs increase in 2023?"   3.64 s       0.03 s
+POST /ask "Why did medical costs increase in 2023?"                154.28 s     0.29 s

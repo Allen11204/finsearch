@@ -29,6 +29,11 @@ def get_client():
     return OpenSearch(hosts=[{"host": OPENSEARCH_HOST, "port": OPENSEARCH_PORT}])
 
 
+# ---- Redis (API cache, api/cache.py) ----
+REDIS_HOST = os.getenv("REDIS_HOST", "127.0.0.1")
+REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+
+
 # ---- Models (see "Design decisions" in README before changing) ----
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"               # models/embeddings.py
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"    # models/cross_encoder.py

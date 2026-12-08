@@ -287,8 +287,12 @@ return "I couldn't find this in the filings."
 python -m uvicorn api.main:app      # then open http://localhost:8000
 ```
 
-A single page (`frontend/index.html`) with search, a method switch, and cited answers. Filters,
-the Redis cache, and the React frontend are still to do.
+A single page (`frontend/index.html`) with search, a method switch, and cited answers. Filters
+and the React frontend are still to do.
+
+**Cache (optional):** reranked results and RAG answers are cached in Redis (`REDIS_HOST`,
+`REDIS_PORT`; default `127.0.0.1:6379`) for 7 days. The `X-Cache` response header says `HIT`,
+`MISS`, or `OFF`. Without Redis everything still works, uncached.
 
 ---
 

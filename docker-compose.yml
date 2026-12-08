@@ -20,5 +20,14 @@ services:
     depends_on:
       - opensearch
 
+  redis:                       # API cache (api/cache.py)
+    image: redis:8
+    command: redis-server --save 60 1     # keep cached answers across restarts
+    ports:
+      - "127.0.0.1:6379:6379"  # no password, so reachable from this machine only
+    volumes:
+      - redis-data:/data
+
 volumes:
   opensearch-data:
+  redis-data:
