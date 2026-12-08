@@ -1,0 +1,182 @@
+[
+  {
+    "qid": "q01",
+    "question": "How did the medical care ratio change year over year?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q02",
+    "question": "What drove the change in medical costs payable?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q03",
+    "question": "How does the company estimate incurred but not reported claims?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q04",
+    "question": "What is the impact of Medicare Part D redesign on results?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q05",
+    "question": "How do Star Ratings affect Medicare Advantage revenue?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q06",
+    "question": "How is gross-to-net revenue deduction calculated for products?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q07",
+    "question": "When do key products face loss of exclusivity?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q08",
+    "question": "What goodwill impairment charges were recorded?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q09",
+    "question": "What is the effect of risk corridors and risk adjustment on Marketplace plans?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q10",
+    "question": "How do payer mix and same-facility admissions affect hospital revenue?",
+    "type": "terminology",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q11",
+    "question": "Are more people signing up for Medicare Advantage plans?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q12",
+    "question": "Why are insurers paying out more for patients' care?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q13",
+    "question": "Is the cost of prescription drugs going up for insurers?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q14",
+    "question": "Are insurance companies making more money from Medicaid?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q15",
+    "question": "Are patients getting more surgeries than they used to?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q16",
+    "question": "Which new medicines are driving growth for drug companies?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q17",
+    "question": "What happens to a drugmaker when its best-selling drug loses its patent?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q18",
+    "question": "Are pharmacies and drugstores losing business?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q19",
+    "question": "Do health insurers worry about government rule changes?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q20",
+    "question": "Are healthcare companies afraid of data breaches?",
+    "type": "natural",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q21",
+    "question": "What was Walgreens' revenue in 2023?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q22",
+    "question": "What was Novartis' operating margin in 2024?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q23",
+    "question": "How much did Moderna spend on research in 2023?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q24",
+    "question": "What is Kaiser Permanente's total membership?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q25",
+    "question": "What will UnitedHealth's stock price be next year?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q26",
+    "question": "Which diabetes medication works best for older adults?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q27",
+    "question": "What was the average hospital stay in Canada in 2022?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q28",
+    "question": "What is the CEO's favorite healthcare policy?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q29",
+    "question": "How many patients did Teladoc serve in 2019?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  },
+  {
+    "qid": "q30",
+    "question": "Will Congress pass Medicare reform in 2027?",
+    "type": "unanswerable",
+    "relevant_ids": []
+  }
+]
