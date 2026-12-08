@@ -1,0 +1,31 @@
+{
+  "run_id": "20261208-012743",
+  "created_at": "2026-12-08T06:27:43+00:00",
+  "k": 10,
+  "queries_path": "C:\\Users\\Werner\\Documents\\Werner\\Grad_School_Notes\\Fall_2026\\INFSCI_2140_Data_Retrieval\\finsearch\\finsearch\\evaluation\\queries.json",
+  "queries_sha256": "02ef31e5232f01b4a67a982946b94485eeb2932c6872cf88f2e94f967e5382b3",
+  "n_queries": 30,
+  "git_commit": "4191765e0b4ac5e1c2216d08f509ed31620a9226",
+  "python": "3.11.18",
+  "machine": "Windows-10-10.0.26300-SP0",
+  "system": {
+    "index": "filings",
+    "llm_model": "qwen3:8b",
+    "doc_count": 11851,
+    "torch": "2.15.0+cu134",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 4060",
+    "search.retrieval.RRF_K": 60,
+    "search.rerank.CANDIDATES": 50,
+    "search.rerank.TOP_K": 5,
+    "rag.answer.TOP_K": 5,
+    "models.embeddings.DIMENSION": 384
+  },
+  "warmup_s": {
+    "bm25": 0.019,
+    "dense": 1.04,
+    "hybrid": 0.133,
+    "rerank": 0.753,
+    "rag": 6.868
+  }
+}
