@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinSearch</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='13' cy='13' r='9' fill='none' stroke='%235eb3d6' stroke-width='4'/><path d='M20 20l9 9' stroke='%236c8cd5' stroke-width='5' stroke-linecap='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='13' cy='13' r='9' fill='none' stroke='%236cb2eb' stroke-width='4'/><path d='M20 20l9 9' stroke='%236cb2eb' stroke-width='5' stroke-linecap='round'/></svg>">
 <style>
   :root {
-    --bg: #0f1720; --panel: rgba(24, 34, 48, .92); --line: rgba(148, 163, 184, .2);
-    --text: #e6edf5; --muted: #94a3b8; --accent: #5eb3d6; --accent-2: #6c8cd5; --gold: #e8c468; --error: #ff8a8a;
+    --bg: #102a43; --panel: rgba(25, 56, 87, .98); --line: rgba(180, 210, 245, .18);
+    --text: #eef4fb; --muted: #abc3dd; --accent: #6cb2eb; --surface: #193857; --on-accent: #081a2c; --gold: #f0b429; --error: #ff8a8a;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -16,89 +16,91 @@
   body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); line-height: 1.6;
          font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
 
-  /* Background: two slow gradient glows (CSS, cheap) under an interactive canvas */
-  .glow { position: fixed; z-index: -2; width: 90vmax; height: 90vmax; border-radius: 50%; pointer-events: none; }
-  .glow.a { top: -45vmax; left: -30vmax; background: radial-gradient(closest-side, rgba(94,179,214,.10), transparent); animation: drift 24s ease-in-out infinite alternate; }
-  .glow.b { bottom: -50vmax; right: -30vmax; background: radial-gradient(closest-side, rgba(108,140,213,.12), transparent); animation: drift 30s ease-in-out infinite alternate-reverse; }
-  @keyframes drift { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
-  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  /* Background: faint rolling lines across the whole screen (drawn on a canvas) */
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
-  main { max-width: 56rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
-  header { text-align: center; }
-  h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 4.2rem); letter-spacing: -.04em; line-height: 1.1;
-       background: linear-gradient(100deg, var(--accent), #fff 45%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  main { max-width: 56rem; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+  header { background: #081a2c; padding: .9rem max(1.25rem, calc((100% - 53.5rem) / 2)); box-shadow: 0 4px 16px rgba(2,10,20,.5); }
+  h1 { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; color: #fff; }
 
   button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  form { margin-top: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: .75rem; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  form { margin-top: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: .75rem; box-shadow: 0 24px 60px rgba(2,10,20,.45); }
   #query { width: 100%; background: transparent; border: 0; font-size: 1.15rem; padding: .7rem .75rem; }
   #query:focus { outline: none; }
-  form:focus-within { border-color: rgba(94,179,214,.55); }
+  form:focus-within { border-color: rgba(108,178,235,.55); }
   .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; border-top: 1px solid var(--line); padding-top: .75rem; }
   .controls label { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .85rem; margin-right: auto; }
-  select { background: #1c2939; border: 1px solid var(--line); border-radius: 10px; padding: .4rem .6rem; }
-  .btn { border-radius: 12px; padding: .55rem 1.4rem; border: 1px solid var(--line); background: #223044; font-weight: 600; transition: transform .15s, box-shadow .15s; }
-  .btn.primary { border: 0; color: #08131f; background: linear-gradient(100deg, var(--accent), var(--accent-2)); }
-  .btn:hover:enabled { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(94,179,214,.25); }
+  select { background: #153049; border: 1px solid var(--line); border-radius: 10px; padding: .4rem .6rem; }
+  .btn { border-radius: 12px; padding: .55rem 1.4rem; border: 1px solid var(--line); background: #22486e; font-weight: 600; transition: transform .15s, box-shadow .15s; }
+  .btn.primary { border: 0; color: #06182b; background: linear-gradient(100deg, #7fd0f5, #6c9cec); }
+  .btn:hover:enabled { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(108,178,235,.3); }
   .btn:disabled { opacity: .45; cursor: wait; }
 
   .examples { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1rem; }
-  .chip { background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: .3rem .9rem; color: var(--muted); font-size: .85rem; }
+  .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: .3rem .9rem; color: var(--muted); font-size: .85rem; }
   .chip:hover { color: var(--text); border-color: var(--accent); }
 
-  #status { text-align: center; color: var(--muted); min-height: 1.6rem; margin: 1.25rem 0 .5rem; }
+  #status { text-align: left; color: var(--muted); min-height: 1.6rem; margin: 1.25rem 0 .5rem; }
   #status.error { color: var(--error); }
 
-  /* Loading: playable particle field */
-  #loader { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-  #field { display: block; width: 100%; height: clamp(16rem, 55vh, 26rem);touch-action: none; cursor: crosshair; }
-  .hud { position: absolute; left: 1rem; right: 1rem; display: flex; justify-content: space-between; gap: 1rem; pointer-events: none; font-size: .85rem; color: var(--muted); }
-  .hud.top { top: .8rem; }
-  .hud b { color: var(--gold); font-variant-numeric: tabular-nums; }
-  #clock { color: var(--text); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-  .explain { border-top: 1px solid var(--line); padding: .8rem 1rem; text-align: center; }
+  /* Loading: an optional radar toy; it keeps sweeping whether or not anyone plays */
+  #loader { user-select: none; background: #193857; border: 1px solid #315579; border-radius: 6px; overflow: hidden; }
+  .hud { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 1.25rem; border-bottom: 1px solid #315579; font-size: .85rem; color: var(--muted); }
+  #clock, #score { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #field { display: block; width: 100%; height: clamp(16rem, 46vh, 22rem); cursor: crosshair; touch-action: none; }
+  .explain { border-top: 1px solid #315579; padding: .8rem 1rem; text-align: center; }
   .explain small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; }
 
-  #answer { position: relative; background: var(--panel); border: 1px solid transparent; border-radius: 20px; padding: 1.5rem; font-size: 1.1rem; white-space: pre-wrap;
-            background: linear-gradient(#182230, #182230) padding-box, linear-gradient(120deg, var(--accent), var(--accent-2)) border-box; animation: rise .5s both; }
-  .cite { background: rgba(94,179,214,.14); border: 1px solid rgba(94,179,214,.4); border-radius: 7px; padding: 0 .35rem; margin: 0 .1rem; color: var(--accent); font-size: .9rem; font-weight: 700; }
-  .cite:hover { background: var(--accent); color: #08131f; }
-  h2 { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; margin: 0; }
+  #answer { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 6px; padding: 1.5rem; font-size: 1.1rem; white-space: pre-wrap; animation: rise .5s both; }
+  .cite { background: rgba(108,178,235,.14); border: 1px solid rgba(108,178,235,.4); border-radius: 3px; padding: 0 .35rem; margin: 0 .1rem; color: var(--accent); font-size: .9rem; font-weight: 700; }
+  .cite:hover { background: var(--accent); color: #ffffff; }
+  h2 { font-size: 1rem; color: var(--text); text-transform: uppercase; letter-spacing: .12em; margin: 0; }
   .results-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 2rem 0 .5rem; }
   #heading[hidden] + #expand { display: none; }
 
-  /* Result cards: one color per filing section, shown on the left edge, rank, and name */
-  .passage { --tone: var(--accent-2); background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--tone); border-radius: 12px;
-             padding: 1rem 1.25rem; margin: 1.1rem 0; animation: rise .45s both; transition: border-color .25s, box-shadow .25s; }
-  .passage[data-section="Item 1A"] { --tone: #d89a62; }
-  .passage[data-section="Item 7"] { --tone: #5fb89a; }
-  .passage.highlight { box-shadow: 0 0 0 3px var(--accent), 0 0 40px rgba(94,179,214,.25); }
-  .card-head { display: flex; gap: .85rem; align-items: center; }
-  .rank { flex: none; min-width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 10px; background: var(--tone); color: #08131f; font-weight: 800; font-size: 1.05rem; }
-  .section-name { color: var(--tone); font-weight: 700; line-height: 1.3; }
-  .meta { display: flex; flex-wrap: wrap; column-gap: .9rem; font-size: .75rem; color: var(--muted); }
-  .text { margin: .75rem 0 .5rem; }
-  mark { background: rgba(232,196,104,.24); color: #ffe9ad; border-radius: 4px; padding: 0 .1rem; }
+  /* Results: one ruled sheet, like a report */
+  #passages { background: #193857; color: #eef4fb; border: 1px solid #315579; border-radius: 6px; overflow: hidden; }
+  #passages:empty { display: none; }
+  .passage { padding: 1.5rem 1.75rem; border-top: 1px solid #315579; animation: rise .45s both; transition: background .25s; }
+  .passage:first-child { border-top: 0; }
+  /* A repeating color per position, only to tell neighbors apart */
+  .passage { --tone: #6cb2eb; border-left: 6px solid var(--tone); }
+  .passage:nth-child(5n+2) { --tone: #f0b429; }
+  .passage:nth-child(5n+3) { --tone: #4fd1c5; }
+  .passage:nth-child(5n+4) { --tone: #f29b8b; }
+  .passage:nth-child(5n) { --tone: #b9a0f5; }
+  .rank { color: var(--tone); }
+  .passage.highlight { background: #244a72; box-shadow: inset 0 0 0 2px var(--tone); }
+  .card-head { display: flex; gap: 1rem; align-items: baseline; }
+  .rank { flex: none; width: 2.2rem; font-size: 1.5rem; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+  .section-name { font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+  .meta { display: flex; flex-wrap: wrap; column-gap: 1.1rem; margin-top: .15rem; font: .72rem "Cascadia Mono", Consolas, monospace; color: #9fb8d4; }
+  .text { margin: .7rem 0 .6rem 3.2rem; line-height: 1.75; color: #dae7f6; }
   .more { background: none; border: 0; padding: 0; color: var(--accent); font-size: .85rem; font-weight: 600; }
   .more:hover { text-decoration: underline; }
+  .passage .more { margin-left: 3.2rem; color: #eef4fb; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 34rem) { .passage { padding: 1.1rem; } .text, .passage .more { margin-left: 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
-  #motion { position: fixed; right: 1rem; bottom: 1rem; font-size: .75rem; background: var(--panel); }
+  #motion { position: fixed; right: 1rem; bottom: 1rem; font-size: .75rem; background: var(--panel); border-color: var(--line); }
 
-  @media (prefers-reduced-motion: reduce) { .glow, .passage, #answer { animation: none; } }
+  /* A little shine: a lit top edge on panels */
+  #answer, #passages, #loader { box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 14px 34px rgba(2,10,20,.35); }
+
+  @media (prefers-reduced-motion: reduce) { .passage, #answer { animation: none; } }
 </style>
 </head>
 <body>
-<div class="glow a"></div>
-<div class="glow b"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 
+<header>
+  <h1>FinSearch</h1>
+</header>
+
 <main>
-  <header>
-    <h1>FinSearch</h1>
-  </header>
 
   <form id="form">
     <input id="query" required maxlength="500" autocomplete="off" placeholder="Ask about the filing…" aria-label="Question or search terms">
@@ -125,11 +127,11 @@
   <p id="status" role="status"></p>
 
   <section id="loader" hidden>
-    <canvas id="field" aria-label="Particle toy to play with while you wait"></canvas>
-    <div class="hud top">
-      <span>Hold to pull · release to burst · catch the gold: <b id="score">0</b></span>
-      <span id="clock">0 s</span>
+    <div class="hud">
+      <span>Hold to pull · release to burst · catch the gold</span>
+      <span><span id="score"></span> <span id="clock">0 s</span></span>
     </div>
+    <canvas id="field" aria-label="Optional radar toy to play with while you wait"></canvas>
     <div class="explain">
       <small id="explain-title"></small>
       <span id="explain-text"></span>
@@ -148,10 +150,8 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const TAU = Math.PI * 2;
-const random = (min, max) => min + Math.random() * (max - min);
 
-/* ---------- Animation ---------- */
+/* ---------- Background and loading game ---------- */
 
 let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -166,104 +166,109 @@ function fitCanvas(canvas) {
   return { ctx, width, height };
 }
 
-function dot(ctx, x, y, radius, color) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, TAU);
-  ctx.fill();
-}
-
-// Background: a drifting network that links to the pointer
-const sky = { nodes: [], pointer: null };
-
-function resizeSky() {
-  Object.assign(sky, fitCanvas($("sky")));
-  const count = Math.min(80, Math.round(sky.width * sky.height / 16000));
-  sky.nodes = Array.from({ length: count }, () => ({
-    x: random(0, sky.width), y: random(0, sky.height), vx: random(-.4, .4), vy: random(-.4, .4),
-  }));
-}
-
-function link(ctx, a, b, reach, rgb) {
-  const distance = Math.hypot(a.x - b.x, a.y - b.y);
-  if (distance > reach) return;
-  ctx.strokeStyle = `rgba(${rgb},${.35 * (1 - distance / reach)})`;
-  ctx.beginPath();
-  ctx.moveTo(a.x, a.y);
-  ctx.lineTo(b.x, b.y);
-  ctx.stroke();
-}
+// Rolling lines that lift gently around the pointer
+const sky = { time: 0, pointer: null };
 
 function drawSky(step) {
-  const { ctx, width, height, nodes, pointer } = sky;
+  const { ctx, width, height, pointer } = sky;
+  sky.time += .007 * step;
   ctx.clearRect(0, 0, width, height);
-  nodes.forEach((n, i) => {
-    n.x = (n.x + n.vx * step + width) % width;
-    n.y = (n.y + n.vy * step + height) % height;
-    for (let j = i + 1; j < nodes.length; j++) link(ctx, n, nodes[j], 115, "148,163,184");
-    if (pointer) link(ctx, n, pointer, 180, "94,179,214");
-    dot(ctx, n.x, n.y, 1.6, "rgba(190,203,220,.6)");
-  });
-}
-
-// Loading toy: one dot per passage (150) orbiting a scanner, plus gold pieces to catch
-const field = { dots: [], gold: [], sparks: [], pointer: null, holding: false, beam: 0, score: 0, active: false };
-
-function newGold() {
-  return { x: random(40, field.width - 40), y: random(70, field.height - 40), vx: random(-1.4, 1.4), vy: random(-1.4, 1.4) };
-}
-
-function startField() {
-  Object.assign(field, fitCanvas($("field")));
-  const cx = field.width / 2, cy = field.height / 2;
-  const maxRadius = Math.min(field.width, field.height) / 2 - 20;
-  field.dots = Array.from({ length: 150 }, (_, i) => ({
-    angle: random(0, TAU), orbit: 45 + (maxRadius - 45) * Math.sqrt((i + 1) / 150),
-    speed: random(.003, .009), x: cx + random(-cx, cx), y: cy + random(-cy, cy), vx: 0, vy: 0, lit: 0,
-  }));
-  field.gold = [newGold(), newGold(), newGold()];
-  field.sparks = [];
-  field.active = true;
-  field.holding = false;
-  field.pointer = null;
-  field.score = 0;
-  $("score").textContent = 0;
-}
-
-function burst(x, y, color, count) {
-  for (let i = 0; i < count; i++) {
-    const angle = random(0, TAU), speed = random(1, 5);
-    field.sparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color });
-  }
-}
-
-function drawField(step) {
-  const { ctx, width, height, pointer, holding } = field;
-  const cx = width / 2, cy = height / 2;
-  // Translucent clear leaves short trails
-  ctx.fillStyle = "rgba(20,29,42,.32)";
-  ctx.fillRect(0, 0, width, height);
-
-  field.beam = (field.beam + .025 * step) % TAU;
-  const reach = Math.min(width, height) / 2 - 10;
-  for (let i = 0; i < 14; i++) {
-    ctx.strokeStyle = `rgba(94,179,214,${.2 * (1 - i / 14)})`;
-    ctx.lineWidth = 2;
+  ctx.lineWidth = 1;
+  for (let row = 0, base = 20; base < height + 40; row++, base += 38) {
     ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(field.beam - i * .035) * reach, cy + Math.sin(field.beam - i * .035) * reach);
+    for (let x = 0; x <= width + 14; x += 14) {
+      let y = base + Math.sin(x * .0055 + sky.time + row * .45) * 15 + Math.sin(x * .012 - sky.time * .7 + row * .9) * 7;
+      if (pointer) y -= 22 * Math.exp(-((x - pointer.x) ** 2 + (base - pointer.y) ** 2) / 16000);
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = `rgba(150,190,232,${.22 + .07 * Math.sin(row * .6 + sky.time)})`;
     ctx.stroke();
   }
-  ctx.lineWidth = 1;
+}
 
-  for (const d of field.dots) {
+// Radar: one dot per passage (150) circling a sweep line. Hold to pull, release to scatter, click gold to collect.
+// Drawn flat on purpose: thin rules and solid fills, no glow or trails.
+const SPEED = .8;
+const TAU = Math.PI * 2;
+const run = { active: false, caught: 0, dots: [], gold: [], bits: [], pointer: null, holding: false, beam: 0 };
+const random = (min, max) => min + Math.random() * (max - min);
+
+function newGold() {
+  return { x: random(30, run.width - 30), y: random(30, run.height - 30), vx: random(-1.2, 1.2), vy: random(-1.2, 1.2) };
+}
+
+function showRunScore() {
+  $("score").textContent = run.caught ? `Caught ${run.caught} ·` : "";
+}
+
+function startRun() {
+  Object.assign(run, fitCanvas($("field")));
+  const cx = run.width / 2, cy = run.height / 2;
+  run.reach = Math.min(run.width, run.height) / 2 - 14;
+  run.dots = Array.from({ length: 150 }, (_, i) => ({
+    angle: random(0, TAU), orbit: 30 + (run.reach - 30) * Math.sqrt((i + 1) / 150),
+    speed: random(.003, .009), x: cx + random(-cx, cx), y: cy + random(-cy, cy), vx: 0, vy: 0, lit: 0,
+  }));
+  Object.assign(run, { active: true, caught: 0, bits: [], pointer: null, holding: false });
+  run.gold = [newGold(), newGold(), newGold()];
+  showRunScore();
+}
+
+function disc(x, y, radius, color) {
+  run.ctx.fillStyle = color;
+  run.ctx.beginPath();
+  run.ctx.arc(x, y, radius, 0, TAU);
+  run.ctx.fill();
+}
+
+function scatter(x, y, color) {
+  for (let i = 0; i < 14; i++) {
+    const angle = i / 14 * TAU;
+    run.bits.push({ x, y, vx: Math.cos(angle) * 3, vy: Math.sin(angle) * 3, life: 1, color });
+  }
+}
+
+function drawRun(frameStep) {
+  const step = frameStep * SPEED;
+  const { ctx, width, height, pointer, holding, reach } = run;
+  const cx = width / 2, cy = height / 2;
+  ctx.clearRect(0, 0, width, height);
+
+  // Dial: rings and axes
+  ctx.strokeStyle = "#315579";
+  ctx.lineWidth = 1;
+  for (const part of [1 / 3, 2 / 3, 1]) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, reach * part, 0, TAU);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.moveTo(cx - reach, cy);
+  ctx.lineTo(cx + reach, cy);
+  ctx.moveTo(cx, cy - reach);
+  ctx.lineTo(cx, cy + reach);
+  ctx.stroke();
+
+  run.beam = (run.beam + .025 * step) % TAU;
+  ctx.fillStyle = "rgba(160,200,240,.10)";
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, reach, run.beam - .45, run.beam);
+  ctx.fill();
+  ctx.strokeStyle = "#eef4fb";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(run.beam) * reach, cy + Math.sin(run.beam) * reach);
+  ctx.stroke();
+
+  for (const d of run.dots) {
     d.angle += d.speed * step;
-    const tx = cx + Math.cos(d.angle) * d.orbit, ty = cy + Math.sin(d.angle) * d.orbit;
-    d.vx += (tx - d.x) * .006 * step;
-    d.vy += (ty - d.y) * .006 * step;
+    d.vx += (cx + Math.cos(d.angle) * d.orbit - d.x) * .006 * step;
+    d.vy += (cy + Math.sin(d.angle) * d.orbit - d.y) * .006 * step;
     if (pointer) {
       const dx = pointer.x - d.x, dy = pointer.y - d.y, distance = Math.hypot(dx, dy) || 1;
-      const range = holding ? 220 : 70;
+      const range = holding ? 220 : 60;
       if (distance < range) {
         const force = (holding ? .9 : -.7) * (1 - distance / range);
         d.vx += dx / distance * force * step;
@@ -274,36 +279,71 @@ function drawField(step) {
     d.vy *= .93;
     d.x += d.vx * step;
     d.y += d.vy * step;
-
-    const gap = Math.abs(Math.atan2(Math.sin(d.angle - field.beam), Math.cos(d.angle - field.beam)));
+    const gap = Math.abs(Math.atan2(Math.sin(d.angle - run.beam), Math.cos(d.angle - run.beam)));
     if (gap < .06) d.lit = 1;
     d.lit = Math.max(0, d.lit - .018 * step);
-    dot(ctx, d.x, d.y, 2 + d.lit * 2.5, d.lit > .05 ? `rgba(94,179,214,${.45 + d.lit * .55})` : "rgba(108,140,213,.65)");
+    disc(d.x, d.y, d.lit > .3 ? 3.5 : 2.5, d.lit > .3 ? "#eef4fb" : "#7797ba");
   }
+  disc(cx, cy, 5, "#eef4fb");
 
-  dot(ctx, cx, cy, 16 + Math.sin(field.beam * 4) * 3, "rgba(108,140,213,.35)");
-  dot(ctx, cx, cy, 7, "#e6edf5");
-
-  for (const g of field.gold) {
+  for (const g of run.gold) {
     g.x += g.vx * step;
     g.y += g.vy * step;
     if (g.x < 12 || g.x > width - 12) g.vx = Math.sign(width / 2 - g.x) * Math.abs(g.vx);
-    if (g.y < 45 || g.y > height - 12) g.vy = Math.sign(height / 2 - g.y) * Math.abs(g.vy);
-    dot(ctx, g.x, g.y, 14, "rgba(232,196,104,.2)");
-    dot(ctx, g.x, g.y, 6, "#e8c468");
+    if (g.y < 12 || g.y > height - 12) g.vy = Math.sign(height / 2 - g.y) * Math.abs(g.vy);
+    disc(g.x, g.y, 8, "#f0b429");
+    ctx.strokeStyle = "#f0b429";
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, 12.5, 0, TAU);
+    ctx.stroke();
   }
 
-  field.sparks = field.sparks.filter(s => s.life > 0);
-  for (const s of field.sparks) {
-    s.x += s.vx * step;
-    s.y += s.vy * step;
-    s.life -= .03 * step;
-    dot(ctx, s.x, s.y, Math.max(0, s.life * 2.5), s.color);
+  run.bits = run.bits.filter(b => b.life > 0);
+  for (const b of run.bits) {
+    b.x += b.vx * step;
+    b.y += b.vy * step;
+    b.life -= .045 * step;
+    ctx.fillStyle = b.color;
+    ctx.fillRect(b.x - 1.5, b.y - 1.5, 3, 3);
   }
 }
 
-// One loop for both canvases, limited to about 30 frames per second
-const TOY_SPEED = .8;  // lower = slower dots, sweep, and gold pieces
+const fieldPoint = event => {
+  const box = $("field").getBoundingClientRect();
+  return { x: event.clientX - box.left, y: event.clientY - box.top };
+};
+
+$("field").addEventListener("pointerdown", event => {
+  event.preventDefault();
+  const p = fieldPoint(event);
+  run.pointer = p;
+  const hit = run.gold.findIndex(g => Math.hypot(g.x - p.x, g.y - p.y) < 24);
+  if (hit >= 0) {
+    scatter(run.gold[hit].x, run.gold[hit].y, "#f0b429");
+    run.gold[hit] = newGold();
+    run.caught++;
+    showRunScore();
+  } else {
+    run.holding = true;
+    $("field").setPointerCapture(event.pointerId);
+  }
+});
+$("field").addEventListener("pointermove", event => run.pointer = fieldPoint(event));
+$("field").addEventListener("pointerleave", () => { if (!run.holding) run.pointer = null; });
+for (const type of ["pointerup", "pointercancel"]) {
+  $("field").addEventListener(type, () => {
+    if (run.holding && run.pointer) {
+      scatter(run.pointer.x, run.pointer.y, "#eef4fb");
+      for (const d of run.dots) {
+        const dx = d.x - run.pointer.x, dy = d.y - run.pointer.y, distance = Math.hypot(dx, dy) || 1;
+        if (distance < 160) { d.vx += dx / distance * 14; d.vy += dy / distance * 14; }
+      }
+    }
+    run.holding = false;
+  });
+}
+
+// Limited to about 30 frames per second
 let last = 0;
 function frame(now) {
   requestAnimationFrame(frame);
@@ -311,59 +351,27 @@ function frame(now) {
   const step = Math.min((now - last) / 16.7, 3);
   last = now;
   if (motion) drawSky(step);
-  // The toy keeps running with motion off, since the user is the one playing with it
-  if (field.active) drawField(step * TOY_SPEED);
+  if (run.active) drawRun(step);
 }
 
-const localPoint = event => {
-  const box = $("field").getBoundingClientRect();
-  return { x: event.clientX - box.left, y: event.clientY - box.top };
-};
-
-$("field").addEventListener("pointerdown", event => {
-  const p = localPoint(event);
-  field.pointer = p;
-  const caught = field.gold.findIndex(g => Math.hypot(g.x - p.x, g.y - p.y) < 26);
-  if (caught >= 0) {
-    burst(field.gold[caught].x, field.gold[caught].y, "#e8c468", 24);
-    field.gold[caught] = newGold();
-    $("score").textContent = ++field.score;
-  } else {
-    field.holding = true;
-    $("field").setPointerCapture(event.pointerId);
-  }
-});
-$("field").addEventListener("pointermove", event => field.pointer = localPoint(event));
-$("field").addEventListener("pointerleave", () => { if (!field.holding) field.pointer = null; });
-for (const type of ["pointerup", "pointercancel"]) {
-  $("field").addEventListener(type, () => {
-    if (field.holding && field.pointer) {
-      burst(field.pointer.x, field.pointer.y, "#5eb3d6", 30);
-      for (const d of field.dots) {
-        const dx = d.x - field.pointer.x, dy = d.y - field.pointer.y, distance = Math.hypot(dx, dy) || 1;
-        if (distance < 160) { d.vx += dx / distance * 14; d.vy += dy / distance * 14; d.lit = 1; }
-      }
-    }
-    field.holding = false;
-  });
+function resizeSky() {
+  Object.assign(sky, fitCanvas($("sky")));
+  drawSky(0);
 }
 
 addEventListener("pointermove", event => sky.pointer = { x: event.clientX, y: event.clientY });
 document.documentElement.addEventListener("pointerleave", () => sky.pointer = null);
 addEventListener("resize", () => {
   resizeSky();
-  drawSky(0);
-  if (field.active) Object.assign(field, fitCanvas($("field")));
+  if (run.active) Object.assign(run, fitCanvas($("field")));
 });
 
 function showMotion() {
   $("motion").textContent = "Motion: " + (motion ? "on" : "off");
-  document.querySelectorAll(".glow").forEach(g => g.style.animationPlayState = motion ? "running" : "paused");
 }
 $("motion").onclick = () => { motion = !motion; showMotion(); };
 
 resizeSky();
-drawSky(0);
 showMotion();
 requestAnimationFrame(frame);
 
@@ -387,7 +395,7 @@ function showLoader(kind) {
   const steps = PIPELINES[kind];
   const update = () => {
     const seconds = Math.floor((Date.now() - started) / 1000);
-    const i = Math.floor(seconds / 5) % steps.length;
+    const i = Math.floor(seconds / 4) % steps.length;
     $("clock").textContent = seconds + " s";
     $("explain-title").textContent = `How it works · ${i + 1} of ${steps.length}`;
     $("explain-text").textContent = STEPS[steps[i]];
@@ -396,7 +404,7 @@ function showLoader(kind) {
   // Short delay so fast searches don't flash the panel
   const delay = setTimeout(() => {
     $("loader").hidden = false;
-    startField();
+    startRun();
     update();
     $("loader").scrollIntoView({ behavior: "smooth", block: "nearest" });
     timer = setInterval(update, 500);
@@ -405,7 +413,7 @@ function showLoader(kind) {
   return () => {
     clearTimeout(delay);
     clearInterval(timer);
-    field.active = false;
+    run.active = false;
     $("loader").hidden = true;
   };
 }
@@ -425,7 +433,7 @@ const STOPWORDS = new Set(("a an and are as at be been by can could did do does 
   "that the their them they this to was we were what when where which who why will with would you your about there more much many").split(" "));
 const PREVIEW_WORDS = 40;
 
-// Rough word matching for highlighting only: "increase", "increased", and "increases" match
+// Rough word matching, used to choose the preview: "increase", "increased", and "increases" match
 function stem(word) {
   const w = word.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "").replace(/['’]s$/, "");
   return w.length > 4 ? w.replace(/(ing|ed|es|e|s)$/, "") : w.replace(/s$/, "");
@@ -453,10 +461,6 @@ function previewStart(words, terms) {
   return Math.max(0, Math.min(middle - PREVIEW_WORDS / 2, words.length - PREVIEW_WORDS));
 }
 
-function withMarks(words, terms) {
-  return words.flatMap((word, i) => [i ? " " : "", terms.has(stem(word)) ? element("mark", "", word) : word]);
-}
-
 // "UNH_2023_Item7_033" and "..._034" are neighbors, which share 50 words
 function overlapNote(passages, i) {
   const parse = p => ({ group: p.id.slice(0, -4), number: Number(p.id.slice(-3)) });
@@ -465,7 +469,7 @@ function overlapNote(passages, i) {
   return earlier < 0 ? null : "shares some text with #" + (earlier + 1);
 }
 
-function passageCard(p, i, passages, label, shown, picked) {
+function passageCard(p, i, passages, label, picked) {
   const card = element("article", "passage");
   card.dataset.section = p.section;
   card.style.animationDelay = i * 70 + "ms";
@@ -491,7 +495,7 @@ function passageCard(p, i, passages, label, shown, picked) {
   card.expand = open => {
     const end = start + PREVIEW_WORDS;
     const visible = open ? words : words.slice(start, end);
-    body.replaceChildren(!open && start > 0 ? "… " : "", ...withMarks(visible, shown), !open && end < words.length ? " …" : "");
+    body.textContent = (!open && start > 0 ? "… " : "") + visible.join(" ") + (!open && end < words.length ? " …" : "");
     toggle.textContent = open ? "Show less" : "Show full passage";
     toggle.setAttribute("aria-expanded", open);
     card.open = open;
@@ -502,14 +506,13 @@ function passageCard(p, i, passages, label, shown, picked) {
   return card;
 }
 
-// query: highlighted in the text. context: extra text used to choose which part to preview.
+// query and context decide which part of each passage is previewed
 function showPassages(heading, passages, label, query, context = "") {
   $("heading").textContent = heading;
   $("heading").hidden = false;
   $("expand").textContent = "Expand all";
-  const shown = termsOf(query);
   const picked = termsOf(query + " " + context);
-  $("passages").replaceChildren(...passages.map((p, i) => passageCard(p, i, passages, label, shown, picked)));
+  $("passages").replaceChildren(...passages.map((p, i) => passageCard(p, i, passages, label, picked)));
 }
 
 $("expand").onclick = () => {
