@@ -1,13 +1,21 @@
-import json
+"""Stage 4: sections -> passage records, for every filing in the download manifest.
 
-from config import CHUNKS_DIR, TEXT_DIR
+    python -m ingestion.chunk
+    python -m ingestion.chunk --tickers UNH --force
+
+"""
+import argparse
+import json
+import logging
+import sys
+from pathlib import Path
+
+from ingestion.filings import add_filter_args, iter_filings
+
+log = logging.getLogger("finsearch.chunk")
 
 CHUNK_SIZE = 200   # words per chunk
 OVERLAP = 50       # words shared by adjacent chunks
-
-COMPANY = "UnitedHealth"
-TICKER = "UNH"
-YEAR = 2023
 
 
 def chunk_text(text):
@@ -22,27 +30,51 @@ def chunk_text(text):
     return chunks
 
 
-if __name__ == "__main__":
-    with open(TEXT_DIR / "UNH_2023_sections.json", encoding="utf-8") as f:
-        sections = json.load(f)
-
+def build_records(filing, sections: dict[str, str]) -> list[dict]:
     records = []
     for section, text in sections.items():
-        chunks = chunk_text(text)
-        for i, chunk in enumerate(chunks):
+        for i, chunk in enumerate(chunk_text(text)):
             records.append({
-                "id": f"{TICKER}_{YEAR}_{section.replace(' ', '')}_{i:03d}",
-                "company": COMPANY,
-                "ticker": TICKER,
-                "year": YEAR,
+                "id": f"{filing.ticker}_{filing.fy}_{section.replace(' ', '')}_{i:03d}",
+                "company": filing.company,
+                "ticker": filing.ticker,
+                "year": filing.fy,
                 "section": section,
                 "text": chunk,
             })
-        print(f"{section}: {len(chunks)} chunks")
+    return records
 
-    CHUNKS_DIR.mkdir(parents=True, exist_ok=True)
-    with open(CHUNKS_DIR / "UNH_2023_chunks.json", "w", encoding="utf-8") as f:
-        json.dump(records, f, ensure_ascii=False, indent=2)
 
-    print("Total:", len(records), "chunks")
-    print("First record:", records[0])
+def run(filings, text_dir: Path, chunks_dir: Path, force: bool = False) -> int:
+    chunks_dir.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    for f in filings:
+        src = text_dir / f"{f.stem}_sections.json"
+        dest = chunks_dir / f"{f.stem}_chunks.json"
+        if not src.exists():
+            log.error("%s: %s not found (section extraction failed or not run); skipping", f.stem, src.name)
+            failed += 1
+            continue
+        if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime and not force:
+            log.info("%s: up to date, skipping", f.stem)
+            continue
+        records = build_records(f, json.loads(src.read_text(encoding="utf-8")))
+        dest.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+        per_section = {}
+        for r in records:
+            per_section[r["section"]] = per_section.get(r["section"], 0) + 1
+        log.info("%s: %d chunks (%s)", f.stem, len(records), ", ".join(f"{k}: {v}" for k, v in per_section.items()))
+    return 1 if failed else 0
+
+
+def main(argv=None) -> int:
+    from config import CHUNKS_DIR, RAW_DIR, TEXT_DIR
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    add_filter_args(p)
+    args = p.parse_args(argv)
+    return run(iter_filings(Path(RAW_DIR), args.tickers, args.years), Path(TEXT_DIR), Path(CHUNKS_DIR), args.force)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
