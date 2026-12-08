@@ -1,0 +1,768 @@
+{
+  "settings": {
+    "relevant_max_rating": 3,
+    "grades": "tiered",
+    "condensed_lists": false,
+    "k": 10,
+    "question_types": [
+      "terminology",
+      "natural"
+    ]
+  },
+  "n_questions": 20,
+  "summary": {
+    "bm25": {
+      "n_questions": 20,
+      "ndcg": 0.36220268727644145,
+      "mrr": 0.36984126984126986,
+      "recall": 0.4333333333333333,
+      "judged_share_of_top_k": 0.515
+    },
+    "dense": {
+      "n_questions": 20,
+      "ndcg": 0.4849452163128812,
+      "mrr": 0.575,
+      "recall": 0.6,
+      "judged_share_of_top_k": 0.47
+    },
+    "hybrid": {
+      "n_questions": 20,
+      "ndcg": 0.5196289961550776,
+      "mrr": 0.612202380952381,
+      "recall": 0.6333333333333333,
+      "judged_share_of_top_k": 0.615
+    },
+    "rerank": {
+      "n_questions": 20,
+      "ndcg": 0.6303889191963911,
+      "mrr": 0.655,
+      "recall": 0.7166666666666667,
+      "judged_share_of_top_k": 0.5599999999999999
+    }
+  },
+  "by_type": {
+    "terminology": {
+      "bm25": {
+        "n_questions": 10,
+        "ndcg": 0.48863187172882394,
+        "mrr": 0.5476190476190477,
+        "recall": 0.5666666666666667,
+        "judged_share_of_top_k": 0.56
+      },
+      "dense": {
+        "n_questions": 10,
+        "ndcg": 0.5203283531990766,
+        "mrr": 0.5666666666666667,
+        "recall": 0.7,
+        "judged_share_of_top_k": 0.57
+      },
+      "hybrid": {
+        "n_questions": 10,
+        "ndcg": 0.575446304675261,
+        "mrr": 0.7309523809523809,
+        "recall": 0.7666666666666666,
+        "judged_share_of_top_k": 0.64
+      },
+      "rerank": {
+        "n_questions": 10,
+        "ndcg": 0.7038145535737944,
+        "mrr": 0.8,
+        "recall": 0.8666666666666667,
+        "judged_share_of_top_k": 0.61
+      }
+    },
+    "natural": {
+      "bm25": {
+        "n_questions": 10,
+        "ndcg": 0.23577350282405896,
+        "mrr": 0.19206349206349205,
+        "recall": 0.3,
+        "judged_share_of_top_k": 0.47
+      },
+      "dense": {
+        "n_questions": 10,
+        "ndcg": 0.4495620794266859,
+        "mrr": 0.5833333333333334,
+        "recall": 0.5,
+        "judged_share_of_top_k": 0.37
+      },
+      "hybrid": {
+        "n_questions": 10,
+        "ndcg": 0.4638116876348943,
+        "mrr": 0.493452380952381,
+        "recall": 0.5,
+        "judged_share_of_top_k": 0.59
+      },
+      "rerank": {
+        "n_questions": 10,
+        "ndcg": 0.5569632848189877,
+        "mrr": 0.51,
+        "recall": 0.5666666666666667,
+        "judged_share_of_top_k": 0.51
+      }
+    }
+  },
+  "latency": {
+    "bm25": {
+      "n": 30,
+      "mean_ms": 51.08288666815497,
+      "median_ms": 51.186650001909584,
+      "max_ms": 57.28730000555515
+    },
+    "dense": {
+      "n": 30,
+      "mean_ms": 205.0341233339471,
+      "median_ms": 168.34134998498484,
+      "max_ms": 1307.2511000209488
+    },
+    "hybrid": {
+      "n": 30,
+      "mean_ms": 121.84026666994517,
+      "median_ms": 123.9361499901861,
+      "max_ms": 134.1540000285022
+    },
+    "rerank": {
+      "n": 30,
+      "mean_ms": 407.195309990008,
+      "median_ms": 219.41309998510405,
+      "max_ms": 1676.067599968519
+    }
+  },
+  "latency_rag": {
+    "n": 30,
+    "mean_ms": 5567.412896667763,
+    "median_ms": 5614.144249964738,
+    "max_ms": 9296.091199968942
+  },
+  "per_question": {
+    "q01": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.20076301592936546,
+        "mrr": 0.25,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.6223074699564032,
+        "mrr": 0.5,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.607573305142948,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.5669579446270526,
+        "mrr": 0.5,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q02": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.45505127212883484,
+        "mrr": 0.14285714285714285,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.6591109735610674,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.7820386179697295,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.7630329461443804,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q03": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.1553857623669042,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.6708825919698694,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.26173942737918304,
+        "mrr": 0.14285714285714285,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.7741256141409647,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q04": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.8654376691921611,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.41157218226014836,
+        "mrr": 0.5,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.8230704858857686,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.877729469360861,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q05": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.17875856903043869,
+        "mrr": 0.25,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.5954805109007444,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.357013771370171,
+        "mrr": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.6107711735939532,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q06": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.8613354772236911,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 8,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.534321524883141,
+        "mrr": 0.3333333333333333,
+        "recall": 1.0,
+        "judged_in_top_k": 8,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.791720423923794,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 8,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.6687258358300469,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 8,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q07": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.6170242626480716,
+        "mrr": 0.5,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.3493391913623975,
+        "mrr": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.43375751825331704,
+        "mrr": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.47539589170404667,
+        "mrr": 0.5,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q08": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.3493391913623975,
+        "mrr": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.3776925300435969,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.3708829431097247,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.7450625717223165,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 8,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q09": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.47573003080226084,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.8271907946864928,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.75180895223745,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 8,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.738726037629377,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q10": {
+      "type": "terminology",
+      "bm25": {
+        "ndcg": 0.7274934666041141,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.1553857623669042,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.574857601480524,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.8176180509849448,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 3,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q11": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.292786814050491,
+        "mrr": 0.5,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.37180538345944386,
+        "mrr": 0.5,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 3,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.2534232631255681,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.3514607638842321,
+        "mrr": 0.5,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 3,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q12": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.3203442684353566,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.765157193425719,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.6477874571155422,
+        "mrr": 0.16666666666666666,
+        "recall": 1.0,
+        "judged_in_top_k": 9,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.42094926113074377,
+        "mrr": 0.1,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q13": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.6622322886180406,
+        "mrr": 0.3333333333333333,
+        "recall": 1.0,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 2,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.48831389480639775,
+        "mrr": 0.5,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 8,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.7195805502262809,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q14": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.4088090254924724,
+        "mrr": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 3,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.2629960068271163,
+        "mrr": 0.125,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.7594047963028032,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q15": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.15894003357395334,
+        "mrr": 0.14285714285714285,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.5641947878593766,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 3,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.3366691517949591,
+        "mrr": 0.14285714285714285,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.6514604127443769,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q16": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.17573038194211604,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.46016107826404334,
+        "mrr": 0.5,
+        "recall": 1.0,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.8310792049917561,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 7,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.6952384580932894,
+        "mrr": 0.16666666666666666,
+        "recall": 1.0,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q17": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.1712444319265593,
+        "mrr": 0.1111111111111111,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.5641947878593766,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.38846440591726056,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.9288506303788369,
+        "mrr": 1.0,
+        "recall": 1.0,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q18": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.13384201061957696,
+        "mrr": 0.25,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.8048474388323914,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.06692100530978848,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.3231074252030326,
+        "mrr": 0.5,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q19": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.2534232631255681,
+        "mrr": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 3,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 2,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.7274934666041141,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 6,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.23307864355035632,
+        "mrr": 0.0,
+        "recall": 0.0,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      }
+    },
+    "q20": {
+      "type": "natural",
+      "bm25": {
+        "ndcg": 0.1891915359489275,
+        "mrr": 0.25,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "dense": {
+        "ndcg": 0.5564510990740357,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      },
+      "hybrid": {
+        "ndcg": 0.6349690198564403,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666,
+        "judged_in_top_k": 5,
+        "n_relevant_in_pool": 3
+      },
+      "rerank": {
+        "ndcg": 0.4865019066759245,
+        "mrr": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "judged_in_top_k": 4,
+        "n_relevant_in_pool": 3
+      }
+    }
+  },
+  "assumptions": [
+    "The judge's rating is a rank within each question's pool of 10 passages (every rating 1-10 is used once), not an absolute grade. The bands used for grading come from the wording of its justifications.",
+    "nDCG@10 uses graded relevance: rating 1 = 3, ratings 2-3 = 2, ratings 4-6 = 1, ratings 7-10 = 0 (gain = grade; the ideal ordering is the judged pool sorted best-first).",
+    "For MRR and Recall@10 a passage is relevant when its rating is 3 or better (directly addresses the question, or closely related). Because the judge always ranks 10 passages, exactly 3 passages are relevant per question, so Recall@10's denominator is always 3.",
+    "A retrieved passage the judge never saw is treated as not relevant. The judged pool contains only about half of each method's top 10, so every score is a lower bound; methods whose results overlap less with the others lose more. Run with --sensitivity to see a condensed-list variant that ignores unjudged passages.",
+    "The 10 unanswerable questions are excluded: the judge's own notes say none of their passages provide the answer, so relevance cannot be measured. They are included in latency.",
+    "Scores are macro-averaged over questions. Only 20 questions are scored, so differences of a few hundredths are within noise.",
+    "Latency is the wall-clock time of each call as recorded by run_queries (after a warm-up). 'Hybrid + Rerank' includes its own hybrid search (50 candidates) plus the cross-encoder. Methods ran back to back on the same query, so later ones may benefit from caches warmed by earlier ones."
+  ]
+}

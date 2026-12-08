@@ -1,0 +1,2952 @@
+{
+  "meta": {
+    "built_at": "2026-12-08T16:49:16+00:00",
+    "source": "C:\\Users\\Werner\\Documents\\Werner\\Grad_School_Notes\\Fall_2026\\INFSCI_2140_Data_Retrieval\\finsearch\\finsearch\\results\\eval_raw.jsonl",
+    "pool_size": 10,
+    "depth": 10,
+    "seed": 2140,
+    "methods": [
+      "bm25",
+      "dense",
+      "hybrid",
+      "rerank"
+    ],
+    "include_source": true,
+    "n_questions": 30,
+    "mean_union_size": 24.9,
+    "coverage_of_top_depth_by_method": {
+      "bm25": 0.507,
+      "dense": 0.46,
+      "hybrid": 0.623,
+      "rerank": 0.57
+    }
+  },
+  "questions": {
+    "q01": {
+      "n_pooled": 10,
+      "n_union": 25,
+      "passages": {
+        "1": {
+          "ids": [
+            "MOH_2025_Item1A_007"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 3,
+            "rerank": 3
+          }
+        },
+        "2": {
+          "ids": [
+            "MOH_2023_Item1A_027"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "dense": 4,
+            "hybrid": 1,
+            "rerank": 4
+          }
+        },
+        "3": {
+          "ids": [
+            "CI_2023_Item7_068"
+          ],
+          "ranks": {
+            "dense": 1,
+            "rerank": 5
+          }
+        },
+        "4": {
+          "ids": [
+            "MOH_2024_Item1A_029"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 2,
+            "rerank": 2
+          }
+        },
+        "5": {
+          "ids": [
+            "HUM_2023_Item7_011"
+          ],
+          "ranks": {
+            "bm25": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "MOH_2023_Item1A_028"
+          ],
+          "ranks": {
+            "dense": 5
+          }
+        },
+        "7": {
+          "ids": [
+            "HUM_2024_Item7_009"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 5
+          }
+        },
+        "8": {
+          "ids": [
+            "HUM_2024_Item7_008"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "9": {
+          "ids": [
+            "CNC_2025_Item7_038"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 4
+          }
+        },
+        "10": {
+          "ids": [
+            "CI_2024_Item7_054"
+          ],
+          "ranks": {
+            "dense": 6,
+            "hybrid": 6,
+            "rerank": 1
+          }
+        }
+      }
+    },
+    "q02": {
+      "n_pooled": 10,
+      "n_union": 19,
+      "passages": {
+        "1": {
+          "ids": [
+            "UNH_2025_Item7_042"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 6,
+            "rerank": 2
+          }
+        },
+        "2": {
+          "ids": [
+            "UNH_2024_Item7_038"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "dense": 2,
+            "hybrid": 1,
+            "rerank": 3
+          }
+        },
+        "3": {
+          "ids": [
+            "CI_2023_Item1A_014"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "UNH_2024_Item7_039"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 5,
+            "rerank": 9
+          }
+        },
+        "5": {
+          "ids": [
+            "ELV_2024_Item7_015"
+          ],
+          "ranks": {
+            "dense": 6,
+            "rerank": 4
+          }
+        },
+        "6": {
+          "ids": [
+            "UNH_2025_Item7_039"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 4
+          }
+        },
+        "7": {
+          "ids": [
+            "UNH_2023_Item7_033"
+          ],
+          "ranks": {
+            "bm25": 8,
+            "dense": 3,
+            "hybrid": 3,
+            "rerank": 8
+          }
+        },
+        "8": {
+          "ids": [
+            "CVS_2023_Item1A_048"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 7
+          }
+        },
+        "9": {
+          "ids": [
+            "ELV_2025_Item7_012"
+          ],
+          "ranks": {
+            "dense": 5,
+            "rerank": 1
+          }
+        },
+        "10": {
+          "ids": [
+            "UNH_2025_Item7_043"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 9,
+            "hybrid": 2,
+            "rerank": 5
+          }
+        }
+      }
+    },
+    "q03": {
+      "n_pooled": 10,
+      "n_union": 23,
+      "passages": {
+        "1": {
+          "ids": [
+            "ELV_2025_Item7_053"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 4,
+            "rerank": 10
+          }
+        },
+        "2": {
+          "ids": [
+            "ELV_2023_Item7_055"
+          ],
+          "ranks": {
+            "dense": 3,
+            "rerank": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "HCA_2023_Item7_023"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 3,
+            "rerank": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "HCA_2025_Item7_024"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 6
+          }
+        },
+        "5": {
+          "ids": [
+            "HCA_2024_Item7_023"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "dense": 8,
+            "hybrid": 1,
+            "rerank": 4
+          }
+        },
+        "6": {
+          "ids": [
+            "CNC_2023_Item7_055"
+          ],
+          "ranks": {
+            "rerank": 5
+          }
+        },
+        "7": {
+          "ids": [
+            "ELV_2023_Item7_052"
+          ],
+          "ranks": {
+            "dense": 5,
+            "hybrid": 5
+          }
+        },
+        "8": {
+          "ids": [
+            "ELV_2023_Item7_053"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 7,
+            "rerank": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "ELV_2024_Item7_054"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 2,
+            "rerank": 8
+          }
+        },
+        "10": {
+          "ids": [
+            "HCA_2023_Item7_022"
+          ],
+          "ranks": {
+            "bm25": 1
+          }
+        }
+      }
+    },
+    "q04": {
+      "n_pooled": 10,
+      "n_union": 24,
+      "passages": {
+        "1": {
+          "ids": [
+            "BMY_2025_Item1A_006"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "hybrid": 3,
+            "rerank": 4
+          }
+        },
+        "2": {
+          "ids": [
+            "CVS_2025_Item1A_079"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "dense": 2,
+            "hybrid": 2,
+            "rerank": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "CNC_2024_Item1A_013"
+          ],
+          "ranks": {
+            "dense": 4
+          }
+        },
+        "4": {
+          "ids": [
+            "BMY_2023_Item1A_005"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "hybrid": 8
+          }
+        },
+        "5": {
+          "ids": [
+            "PFE_2025_Item7_017"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 4,
+            "rerank": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "AMGN_2023_Item1A_010"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "7": {
+          "ids": [
+            "CVS_2025_Item1A_080"
+          ],
+          "ranks": {
+            "dense": 5,
+            "hybrid": 6
+          }
+        },
+        "8": {
+          "ids": [
+            "LLY_2024_Item1_044"
+          ],
+          "ranks": {
+            "bm25": 8,
+            "hybrid": 5,
+            "rerank": 5
+          }
+        },
+        "9": {
+          "ids": [
+            "CVS_2024_Item1A_082"
+          ],
+          "ranks": {
+            "dense": 1,
+            "rerank": 9
+          }
+        },
+        "10": {
+          "ids": [
+            "PFE_2025_Item1A_076"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 3,
+            "hybrid": 1,
+            "rerank": 3
+          }
+        }
+      }
+    },
+    "q05": {
+      "n_pooled": 10,
+      "n_union": 21,
+      "passages": {
+        "1": {
+          "ids": [
+            "CI_2024_Item1A_060"
+          ],
+          "ranks": {
+            "rerank": 3
+          }
+        },
+        "2": {
+          "ids": [
+            "ELV_2025_Item1A_022"
+          ],
+          "ranks": {
+            "dense": 2,
+            "rerank": 1
+          }
+        },
+        "3": {
+          "ids": [
+            "HUM_2025_Item1A_010"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "dense": 3,
+            "hybrid": 2
+          }
+        },
+        "4": {
+          "ids": [
+            "HUM_2025_Item1A_011"
+          ],
+          "ranks": {
+            "rerank": 4
+          }
+        },
+        "5": {
+          "ids": [
+            "ELV_2024_Item1A_022"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "dense": 10,
+            "hybrid": 3
+          }
+        },
+        "6": {
+          "ids": [
+            "CI_2023_Item1A_058"
+          ],
+          "ranks": {
+            "bm25": 8,
+            "rerank": 2
+          }
+        },
+        "7": {
+          "ids": [
+            "CVS_2025_Item1_101"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 7
+          }
+        },
+        "8": {
+          "ids": [
+            "CVS_2023_Item1A_083"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "dense": 1,
+            "hybrid": 1,
+            "rerank": 6
+          }
+        },
+        "9": {
+          "ids": [
+            "CVS_2024_Item1A_079"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "10": {
+          "ids": [
+            "CVS_2025_Item1A_076"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 10
+          }
+        }
+      }
+    },
+    "q06": {
+      "n_pooled": 10,
+      "n_union": 15,
+      "passages": {
+        "1": {
+          "ids": [
+            "PFE_2024_Item7_049"
+          ],
+          "ranks": {
+            "dense": 2,
+            "rerank": 4
+          }
+        },
+        "2": {
+          "ids": [
+            "PFE_2024_Item7_047"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "dense": 8,
+            "hybrid": 3,
+            "rerank": 5
+          }
+        },
+        "3": {
+          "ids": [
+            "PFE_2023_Item7_043"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "PFE_2025_Item7_045"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 4,
+            "hybrid": 1,
+            "rerank": 6
+          }
+        },
+        "5": {
+          "ids": [
+            "PFE_2023_Item7_044"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "dense": 3,
+            "hybrid": 2,
+            "rerank": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "AMGN_2024_Item7_061"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "hybrid": 7
+          }
+        },
+        "7": {
+          "ids": [
+            "PFE_2025_Item7_030"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "dense": 5,
+            "hybrid": 4,
+            "rerank": 9
+          }
+        },
+        "8": {
+          "ids": [
+            "PFE_2024_Item7_031"
+          ],
+          "ranks": {
+            "bm25": 6,
+            "dense": 6,
+            "hybrid": 5,
+            "rerank": 2
+          }
+        },
+        "9": {
+          "ids": [
+            "AMGN_2025_Item7_065"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "dense": 10,
+            "hybrid": 6,
+            "rerank": 7
+          }
+        },
+        "10": {
+          "ids": [
+            "AMGN_2023_Item7_060"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 9,
+            "rerank": 3
+          }
+        }
+      }
+    },
+    "q07": {
+      "n_pooled": 10,
+      "n_union": 23,
+      "passages": {
+        "1": {
+          "ids": [
+            "BMY_2024_Item1_055"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 5,
+            "rerank": 2
+          }
+        },
+        "2": {
+          "ids": [
+            "MRK_2025_Item1A_011"
+          ],
+          "ranks": {
+            "rerank": 1
+          }
+        },
+        "3": {
+          "ids": [
+            "LLY_2025_Item1_013"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "MRK_2025_Item1A_014"
+          ],
+          "ranks": {
+            "dense": 5
+          }
+        },
+        "5": {
+          "ids": [
+            "LLY_2023_Item1A_020"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 2,
+            "rerank": 3
+          }
+        },
+        "6": {
+          "ids": [
+            "LLY_2025_Item1A_025"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "7": {
+          "ids": [
+            "PFE_2023_Item1A_109"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "dense": 4,
+            "hybrid": 3,
+            "rerank": 7
+          }
+        },
+        "8": {
+          "ids": [
+            "BMY_2023_Item1A_013"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "dense": 2,
+            "hybrid": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "BMY_2025_Item1A_018"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 4,
+            "rerank": 6
+          }
+        },
+        "10": {
+          "ids": [
+            "BMY_2024_Item1A_015"
+          ],
+          "ranks": {
+            "dense": 7,
+            "hybrid": 7,
+            "rerank": 4
+          }
+        }
+      }
+    },
+    "q08": {
+      "n_pooled": 10,
+      "n_union": 23,
+      "passages": {
+        "1": {
+          "ids": [
+            "ABT_2025_Item7_055"
+          ],
+          "ranks": {
+            "dense": 5,
+            "rerank": 10
+          }
+        },
+        "2": {
+          "ids": [
+            "CVS_2024_Item7_097"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 2,
+            "hybrid": 2,
+            "rerank": 4
+          }
+        },
+        "3": {
+          "ids": [
+            "ABT_2023_Item7_063"
+          ],
+          "ranks": {
+            "dense": 4,
+            "rerank": 7
+          }
+        },
+        "4": {
+          "ids": [
+            "CVS_2025_Item7_087"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "dense": 1,
+            "hybrid": 1,
+            "rerank": 1
+          }
+        },
+        "5": {
+          "ids": [
+            "CVS_2025_Item7_091"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "rerank": 3
+          }
+        },
+        "6": {
+          "ids": [
+            "CVS_2025_Item7_093"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "rerank": 9
+          }
+        },
+        "7": {
+          "ids": [
+            "MOH_2024_Item1A_045"
+          ],
+          "ranks": {
+            "hybrid": 4
+          }
+        },
+        "8": {
+          "ids": [
+            "CVS_2025_Item7_010"
+          ],
+          "ranks": {
+            "rerank": 5
+          }
+        },
+        "9": {
+          "ids": [
+            "MOH_2023_Item1A_044"
+          ],
+          "ranks": {
+            "hybrid": 5
+          }
+        },
+        "10": {
+          "ids": [
+            "CNC_2023_Item1A_050"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "dense": 3,
+            "hybrid": 3,
+            "rerank": 2
+          }
+        }
+      }
+    },
+    "q09": {
+      "n_pooled": 10,
+      "n_union": 22,
+      "passages": {
+        "1": {
+          "ids": [
+            "CVS_2024_Item7_013"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 8,
+            "rerank": 1
+          }
+        },
+        "2": {
+          "ids": [
+            "MOH_2023_Item1A_021"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 6
+          }
+        },
+        "3": {
+          "ids": [
+            "MOH_2024_Item1A_023"
+          ],
+          "ranks": {
+            "bm25": 4
+          }
+        },
+        "4": {
+          "ids": [
+            "CNC_2024_Item1A_006"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 3,
+            "rerank": 2
+          }
+        },
+        "5": {
+          "ids": [
+            "CNC_2025_Item1A_008"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 1,
+            "hybrid": 1,
+            "rerank": 3
+          }
+        },
+        "6": {
+          "ids": [
+            "CNC_2023_Item1A_012"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "dense": 5,
+            "hybrid": 2,
+            "rerank": 7
+          }
+        },
+        "7": {
+          "ids": [
+            "HUM_2024_Item1A_034"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "hybrid": 4,
+            "rerank": 6
+          }
+        },
+        "8": {
+          "ids": [
+            "CNC_2023_Item1A_013"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 7,
+            "rerank": 4
+          }
+        },
+        "9": {
+          "ids": [
+            "HUM_2025_Item1A_035"
+          ],
+          "ranks": {
+            "hybrid": 5
+          }
+        },
+        "10": {
+          "ids": [
+            "MOH_2025_Item7_018"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        }
+      }
+    },
+    "q10": {
+      "n_pooled": 10,
+      "n_union": 28,
+      "passages": {
+        "1": {
+          "ids": [
+            "HCA_2023_Item1_011"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "2": {
+          "ids": [
+            "HCA_2025_Item7_032"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "hybrid": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "HCA_2025_Item7_009"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 6,
+            "rerank": 1
+          }
+        },
+        "4": {
+          "ids": [
+            "HCA_2024_Item7_045"
+          ],
+          "ranks": {
+            "hybrid": 3
+          }
+        },
+        "5": {
+          "ids": [
+            "HCA_2024_Item7_046"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        },
+        "6": {
+          "ids": [
+            "HCA_2025_Item1A_071"
+          ],
+          "ranks": {
+            "dense": 2
+          }
+        },
+        "7": {
+          "ids": [
+            "HCA_2023_Item7_008"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 1,
+            "rerank": 3
+          }
+        },
+        "8": {
+          "ids": [
+            "HCA_2025_Item1_014"
+          ],
+          "ranks": {
+            "dense": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "HCA_2025_Item7_043"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "10": {
+          "ids": [
+            "HCA_2024_Item1A_081"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 8
+          }
+        }
+      }
+    },
+    "q11": {
+      "n_pooled": 10,
+      "n_union": 26,
+      "passages": {
+        "1": {
+          "ids": [
+            "MOH_2024_Item1_026"
+          ],
+          "ranks": {
+            "hybrid": 8,
+            "rerank": 3
+          }
+        },
+        "2": {
+          "ids": [
+            "ELV_2023_Item7_035"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 10
+          }
+        },
+        "3": {
+          "ids": [
+            "CI_2023_Item1_086"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 9
+          }
+        },
+        "4": {
+          "ids": [
+            "UNH_2025_Item1_016"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "hybrid": 1
+          }
+        },
+        "5": {
+          "ids": [
+            "HUM_2023_Item7_030"
+          ],
+          "ranks": {
+            "dense": 2
+          }
+        },
+        "6": {
+          "ids": [
+            "MOH_2025_Item1_022"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "hybrid": 2,
+            "rerank": 1
+          }
+        },
+        "7": {
+          "ids": [
+            "UNH_2024_Item1_017"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        },
+        "8": {
+          "ids": [
+            "ELV_2024_Item1_068"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "9": {
+          "ids": [
+            "UNH_2023_Item1_017"
+          ],
+          "ranks": {
+            "bm25": 2
+          }
+        },
+        "10": {
+          "ids": [
+            "CI_2024_Item1_056"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        }
+      }
+    },
+    "q12": {
+      "n_pooled": 10,
+      "n_union": 22,
+      "passages": {
+        "1": {
+          "ids": [
+            "CVS_2025_Item1_068"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 7
+          }
+        },
+        "2": {
+          "ids": [
+            "HCA_2024_Item1_067"
+          ],
+          "ranks": {
+            "bm25": 6,
+            "rerank": 4
+          }
+        },
+        "3": {
+          "ids": [
+            "HCA_2025_Item7_032"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 6
+          }
+        },
+        "4": {
+          "ids": [
+            "AMGN_2024_Item1_032"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "dense": 9,
+            "hybrid": 2,
+            "rerank": 2
+          }
+        },
+        "5": {
+          "ids": [
+            "AMGN_2023_Item1_029"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 1,
+            "hybrid": 1,
+            "rerank": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "HCA_2023_Item1_014"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 10,
+            "rerank": 10
+          }
+        },
+        "7": {
+          "ids": [
+            "AMGN_2024_Item1A_019"
+          ],
+          "ranks": {
+            "hybrid": 4,
+            "rerank": 6
+          }
+        },
+        "8": {
+          "ids": [
+            "PFE_2025_Item1A_108"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 9,
+            "rerank": 3
+          }
+        },
+        "9": {
+          "ids": [
+            "CI_2024_Item1_021"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "hybrid": 3
+          }
+        },
+        "10": {
+          "ids": [
+            "CI_2024_Item7_054"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 8
+          }
+        }
+      }
+    },
+    "q13": {
+      "n_pooled": 10,
+      "n_union": 25,
+      "passages": {
+        "1": {
+          "ids": [
+            "CNC_2023_Item1_011"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 9
+          }
+        },
+        "2": {
+          "ids": [
+            "CI_2023_Item1_115"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "CVS_2024_Item1_122"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "hybrid": 2,
+            "rerank": 1
+          }
+        },
+        "4": {
+          "ids": [
+            "CVS_2025_Item1_115"
+          ],
+          "ranks": {
+            "bm25": 8,
+            "rerank": 3
+          }
+        },
+        "5": {
+          "ids": [
+            "HUM_2025_Item1_015"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 8
+          }
+        },
+        "6": {
+          "ids": [
+            "CI_2023_Item1_114"
+          ],
+          "ranks": {
+            "bm25": 6,
+            "hybrid": 1,
+            "rerank": 4
+          }
+        },
+        "7": {
+          "ids": [
+            "AMGN_2023_Item1A_013"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 7
+          }
+        },
+        "8": {
+          "ids": [
+            "HUM_2025_Item1_014"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 6
+          }
+        },
+        "9": {
+          "ids": [
+            "CVS_2023_Item1_150"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 10
+          }
+        },
+        "10": {
+          "ids": [
+            "CVS_2023_Item1_134"
+          ],
+          "ranks": {
+            "hybrid": 3,
+            "rerank": 8
+          }
+        }
+      }
+    },
+    "q14": {
+      "n_pooled": 10,
+      "n_union": 26,
+      "passages": {
+        "1": {
+          "ids": [
+            "CI_2025_Item1_076"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 7
+          }
+        },
+        "2": {
+          "ids": [
+            "CNC_2024_Item1_009"
+          ],
+          "ranks": {
+            "rerank": 3
+          }
+        },
+        "3": {
+          "ids": [
+            "HCA_2024_Item1A_058"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 5
+          }
+        },
+        "4": {
+          "ids": [
+            "ELV_2024_Item1_025"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 4
+          }
+        },
+        "5": {
+          "ids": [
+            "CNC_2023_Item1_051"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "CNC_2025_Item1_004"
+          ],
+          "ranks": {
+            "rerank": 4
+          }
+        },
+        "7": {
+          "ids": [
+            "CVS_2023_Item1_016"
+          ],
+          "ranks": {
+            "rerank": 1
+          }
+        },
+        "8": {
+          "ids": [
+            "CNC_2024_Item1_007"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 8,
+            "rerank": 2
+          }
+        },
+        "9": {
+          "ids": [
+            "HCA_2025_Item1A_060"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 3
+          }
+        },
+        "10": {
+          "ids": [
+            "CNC_2023_Item1_008"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 2,
+            "rerank": 7
+          }
+        }
+      }
+    },
+    "q15": {
+      "n_pooled": 10,
+      "n_union": 29,
+      "passages": {
+        "1": {
+          "ids": [
+            "HCA_2024_Item1A_067"
+          ],
+          "ranks": {
+            "bm25": 1
+          }
+        },
+        "2": {
+          "ids": [
+            "HCA_2025_Item1_077"
+          ],
+          "ranks": {
+            "bm25": 6,
+            "hybrid": 1,
+            "rerank": 4
+          }
+        },
+        "3": {
+          "ids": [
+            "HCA_2023_Item7_042"
+          ],
+          "ranks": {
+            "rerank": 1
+          }
+        },
+        "4": {
+          "ids": [
+            "HCA_2025_Item7_034"
+          ],
+          "ranks": {
+            "dense": 2
+          }
+        },
+        "5": {
+          "ids": [
+            "HCA_2024_Item1_073"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "hybrid": 7,
+            "rerank": 2
+          }
+        },
+        "6": {
+          "ids": [
+            "HCA_2023_Item1_072"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "hybrid": 2,
+            "rerank": 6
+          }
+        },
+        "7": {
+          "ids": [
+            "MRK_2023_Item1_078"
+          ],
+          "ranks": {
+            "bm25": 2
+          }
+        },
+        "8": {
+          "ids": [
+            "HCA_2025_Item7_046"
+          ],
+          "ranks": {
+            "hybrid": 3,
+            "rerank": 3
+          }
+        },
+        "9": {
+          "ids": [
+            "HCA_2024_Item1A_070"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "10": {
+          "ids": [
+            "HCA_2024_Item7_033"
+          ],
+          "ranks": {
+            "dense": 1
+          }
+        }
+      }
+    },
+    "q16": {
+      "n_pooled": 10,
+      "n_union": 23,
+      "passages": {
+        "1": {
+          "ids": [
+            "PFE_2025_Item7_006"
+          ],
+          "ranks": {
+            "dense": 6,
+            "hybrid": 3,
+            "rerank": 7
+          }
+        },
+        "2": {
+          "ids": [
+            "BMY_2023_Item7_012"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 2,
+            "rerank": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "PFE_2023_Item1_007"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "BMY_2025_Item1_001"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 6,
+            "rerank": 1
+          }
+        },
+        "5": {
+          "ids": [
+            "PFE_2023_Item7_006"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 1,
+            "rerank": 6
+          }
+        },
+        "6": {
+          "ids": [
+            "BMY_2025_Item1_000"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 9
+          }
+        },
+        "7": {
+          "ids": [
+            "PFE_2025_Item1A_118"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 10
+          }
+        },
+        "8": {
+          "ids": [
+            "BMY_2025_Item7_015"
+          ],
+          "ranks": {
+            "rerank": 3
+          }
+        },
+        "9": {
+          "ids": [
+            "PFE_2024_Item7_006"
+          ],
+          "ranks": {
+            "dense": 8,
+            "hybrid": 4,
+            "rerank": 8
+          }
+        },
+        "10": {
+          "ids": [
+            "BMY_2024_Item1_000"
+          ],
+          "ranks": {
+            "bm25": 4
+          }
+        }
+      }
+    },
+    "q17": {
+      "n_pooled": 10,
+      "n_union": 26,
+      "passages": {
+        "1": {
+          "ids": [
+            "MRK_2023_Item1A_023"
+          ],
+          "ranks": {
+            "rerank": 1
+          }
+        },
+        "2": {
+          "ids": [
+            "MRK_2023_Item1A_007"
+          ],
+          "ranks": {
+            "bm25": 10,
+            "dense": 8,
+            "hybrid": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "MRK_2023_Item1A_009"
+          ],
+          "ranks": {
+            "bm25": 9,
+            "dense": 1,
+            "hybrid": 1,
+            "rerank": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "MRK_2025_Item1A_016"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 3,
+            "rerank": 7
+          }
+        },
+        "5": {
+          "ids": [
+            "MRK_2025_Item1A_073"
+          ],
+          "ranks": {
+            "dense": 2,
+            "rerank": 9
+          }
+        },
+        "6": {
+          "ids": [
+            "BMY_2025_Item1A_013"
+          ],
+          "ranks": {
+            "dense": 3,
+            "rerank": 6
+          }
+        },
+        "7": {
+          "ids": [
+            "PFE_2023_Item1A_093"
+          ],
+          "ranks": {
+            "bm25": 1
+          }
+        },
+        "8": {
+          "ids": [
+            "MRK_2025_Item1A_014"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        },
+        "9": {
+          "ids": [
+            "MRK_2024_Item1A_015"
+          ],
+          "ranks": {
+            "bm25": 2
+          }
+        },
+        "10": {
+          "ids": [
+            "PFE_2023_Item1A_046"
+          ],
+          "ranks": {
+            "hybrid": 4
+          }
+        }
+      }
+    },
+    "q18": {
+      "n_pooled": 10,
+      "n_union": 26,
+      "passages": {
+        "1": {
+          "ids": [
+            "HUM_2023_Item1A_056"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 1,
+            "rerank": 7
+          }
+        },
+        "2": {
+          "ids": [
+            "CVS_2024_Item1A_046"
+          ],
+          "ranks": {
+            "dense": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "HUM_2024_Item1A_059"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "CI_2025_Item1A_011"
+          ],
+          "ranks": {
+            "dense": 6,
+            "hybrid": 4,
+            "rerank": 4
+          }
+        },
+        "5": {
+          "ids": [
+            "CVS_2025_Item1A_039"
+          ],
+          "ranks": {
+            "dense": 4,
+            "rerank": 5
+          }
+        },
+        "6": {
+          "ids": [
+            "HUM_2025_Item1A_060"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 2,
+            "rerank": 3
+          }
+        },
+        "7": {
+          "ids": [
+            "CI_2024_Item1A_020"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "8": {
+          "ids": [
+            "CI_2023_Item1A_021"
+          ],
+          "ranks": {
+            "dense": 7,
+            "rerank": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "HUM_2024_Item1A_060"
+          ],
+          "ranks": {
+            "bm25": 4
+          }
+        },
+        "10": {
+          "ids": [
+            "CVS_2025_Item1A_040"
+          ],
+          "ranks": {
+            "dense": 1,
+            "rerank": 2
+          }
+        }
+      }
+    },
+    "q19": {
+      "n_pooled": 10,
+      "n_union": 33,
+      "passages": {
+        "1": {
+          "ids": [
+            "HCA_2025_Item1_132"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 9,
+            "rerank": 4
+          }
+        },
+        "2": {
+          "ids": [
+            "HCA_2024_Item1_127"
+          ],
+          "ranks": {
+            "dense": 2,
+            "rerank": 5
+          }
+        },
+        "3": {
+          "ids": [
+            "ELV_2023_Item1_045"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 8
+          }
+        },
+        "4": {
+          "ids": [
+            "HCA_2025_Item1_011"
+          ],
+          "ranks": {
+            "rerank": 3
+          }
+        },
+        "5": {
+          "ids": [
+            "HCA_2025_Item1A_038"
+          ],
+          "ranks": {
+            "hybrid": 3,
+            "rerank": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "CNC_2023_Item1_042"
+          ],
+          "ranks": {
+            "hybrid": 2
+          }
+        },
+        "7": {
+          "ids": [
+            "CNC_2024_Item1A_066"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "8": {
+          "ids": [
+            "HCA_2025_Item1_069"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        },
+        "9": {
+          "ids": [
+            "UNH_2024_Item1A_043"
+          ],
+          "ranks": {
+            "hybrid": 1
+          }
+        },
+        "10": {
+          "ids": [
+            "CI_2023_Item1_140"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 10
+          }
+        }
+      }
+    },
+    "q20": {
+      "n_pooled": 10,
+      "n_union": 29,
+      "passages": {
+        "1": {
+          "ids": [
+            "AMGN_2025_Item1A_110"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 3,
+            "rerank": 7
+          }
+        },
+        "2": {
+          "ids": [
+            "CI_2024_Item1A_027"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 6,
+            "rerank": 3
+          }
+        },
+        "3": {
+          "ids": [
+            "PFE_2024_Item1A_158"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 1
+          }
+        },
+        "4": {
+          "ids": [
+            "HCA_2024_Item1A_015"
+          ],
+          "ranks": {
+            "dense": 2
+          }
+        },
+        "5": {
+          "ids": [
+            "HCA_2025_Item1_009"
+          ],
+          "ranks": {
+            "dense": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "PFE_2023_Item1A_159"
+          ],
+          "ranks": {
+            "bm25": 6,
+            "hybrid": 2
+          }
+        },
+        "7": {
+          "ids": [
+            "MOH_2025_Item1A_069"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "8": {
+          "ids": [
+            "ABBV_2025_Item1A_045"
+          ],
+          "ranks": {
+            "hybrid": 5,
+            "rerank": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "ABBV_2023_Item1A_041"
+          ],
+          "ranks": {
+            "dense": 10,
+            "rerank": 2
+          }
+        },
+        "10": {
+          "ids": [
+            "MOH_2024_Item1A_014"
+          ],
+          "ranks": {
+            "bm25": 1
+          }
+        }
+      }
+    },
+    "q21": {
+      "n_pooled": 10,
+      "n_union": 27,
+      "passages": {
+        "1": {
+          "ids": [
+            "HCA_2023_Item7_030"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "hybrid": 1
+          }
+        },
+        "2": {
+          "ids": [
+            "BMY_2023_Item7_021"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 8,
+            "rerank": 4
+          }
+        },
+        "3": {
+          "ids": [
+            "HCA_2024_Item7_046"
+          ],
+          "ranks": {
+            "hybrid": 2,
+            "rerank": 8
+          }
+        },
+        "4": {
+          "ids": [
+            "PFE_2023_Item7_042"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 4
+          }
+        },
+        "5": {
+          "ids": [
+            "CI_2023_Item7_019"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 5
+          }
+        },
+        "6": {
+          "ids": [
+            "CVS_2025_Item1_053"
+          ],
+          "ranks": {
+            "rerank": 3
+          }
+        },
+        "7": {
+          "ids": [
+            "LLY_2023_Item7_001"
+          ],
+          "ranks": {
+            "rerank": 1
+          }
+        },
+        "8": {
+          "ids": [
+            "CI_2023_Item1_061"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 7
+          }
+        },
+        "9": {
+          "ids": [
+            "CVS_2024_Item7_053"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 6,
+            "rerank": 6
+          }
+        },
+        "10": {
+          "ids": [
+            "CI_2023_Item1_062"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 3,
+            "rerank": 2
+          }
+        }
+      }
+    },
+    "q22": {
+      "n_pooled": 10,
+      "n_union": 29,
+      "passages": {
+        "1": {
+          "ids": [
+            "ABT_2023_Item7_011"
+          ],
+          "ranks": {
+            "rerank": 3
+          }
+        },
+        "2": {
+          "ids": [
+            "AMGN_2025_Item1_031"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 8
+          }
+        },
+        "3": {
+          "ids": [
+            "LLY_2025_Item7_022"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 4
+          }
+        },
+        "4": {
+          "ids": [
+            "ELV_2023_Item7_022"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 10
+          }
+        },
+        "5": {
+          "ids": [
+            "CI_2024_Item7_047"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "ABBV_2024_Item7_029"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 2
+          }
+        },
+        "7": {
+          "ids": [
+            "AMGN_2023_Item1_025"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 9
+          }
+        },
+        "8": {
+          "ids": [
+            "AMGN_2024_Item1_096"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 7,
+            "rerank": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "CNC_2024_Item7_037"
+          ],
+          "ranks": {
+            "rerank": 4
+          }
+        },
+        "10": {
+          "ids": [
+            "AMGN_2025_Item1A_048"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 3,
+            "rerank": 2
+          }
+        }
+      }
+    },
+    "q23": {
+      "n_pooled": 10,
+      "n_union": 25,
+      "passages": {
+        "1": {
+          "ids": [
+            "HCA_2024_Item7_053"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 9
+          }
+        },
+        "2": {
+          "ids": [
+            "MOH_2023_Item1_038"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 8
+          }
+        },
+        "3": {
+          "ids": [
+            "MRK_2024_Item7_051"
+          ],
+          "ranks": {
+            "dense": 5,
+            "hybrid": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "MRK_2025_Item7_089"
+          ],
+          "ranks": {
+            "rerank": 4
+          }
+        },
+        "5": {
+          "ids": [
+            "AMGN_2023_Item7_033"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 10
+          }
+        },
+        "6": {
+          "ids": [
+            "AMGN_2024_Item7_032"
+          ],
+          "ranks": {
+            "hybrid": 4,
+            "rerank": 7
+          }
+        },
+        "7": {
+          "ids": [
+            "MRK_2023_Item7_047"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 1,
+            "hybrid": 1,
+            "rerank": 1
+          }
+        },
+        "8": {
+          "ids": [
+            "AMGN_2023_Item7_055"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 7
+          }
+        },
+        "9": {
+          "ids": [
+            "MRK_2023_Item1_062"
+          ],
+          "ranks": {
+            "bm25": 7,
+            "rerank": 3
+          }
+        },
+        "10": {
+          "ids": [
+            "MRK_2023_Item7_048"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "dense": 4,
+            "hybrid": 2,
+            "rerank": 2
+          }
+        }
+      }
+    },
+    "q24": {
+      "n_pooled": 10,
+      "n_union": 22,
+      "passages": {
+        "1": {
+          "ids": [
+            "CNC_2023_Item1_027"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "2": {
+          "ids": [
+            "CVS_2023_Item7_039"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "dense": 2,
+            "hybrid": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "CNC_2025_Item1_003"
+          ],
+          "ranks": {
+            "dense": 5,
+            "rerank": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "CNC_2025_Item7_035"
+          ],
+          "ranks": {
+            "bm25": 9,
+            "dense": 1,
+            "hybrid": 4,
+            "rerank": 7
+          }
+        },
+        "5": {
+          "ids": [
+            "ELV_2025_Item7_040"
+          ],
+          "ranks": {
+            "hybrid": 5,
+            "rerank": 2
+          }
+        },
+        "6": {
+          "ids": [
+            "CNC_2023_Item7_026"
+          ],
+          "ranks": {
+            "bm25": 6,
+            "dense": 4,
+            "hybrid": 7
+          }
+        },
+        "7": {
+          "ids": [
+            "ELV_2024_Item7_041"
+          ],
+          "ranks": {
+            "rerank": 5
+          }
+        },
+        "8": {
+          "ids": [
+            "CVS_2025_Item7_033"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 1,
+            "rerank": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "HUM_2024_Item1_029"
+          ],
+          "ranks": {
+            "hybrid": 6,
+            "rerank": 4
+          }
+        },
+        "10": {
+          "ids": [
+            "CVS_2024_Item7_034"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "dense": 3,
+            "hybrid": 3,
+            "rerank": 6
+          }
+        }
+      }
+    },
+    "q25": {
+      "n_pooled": 10,
+      "n_union": 29,
+      "passages": {
+        "1": {
+          "ids": [
+            "UNH_2023_Item7_010"
+          ],
+          "ranks": {
+            "dense": 2
+          }
+        },
+        "2": {
+          "ids": [
+            "UNH_2024_Item7_013"
+          ],
+          "ranks": {
+            "dense": 1,
+            "rerank": 6
+          }
+        },
+        "3": {
+          "ids": [
+            "UNH_2024_Item1_040"
+          ],
+          "ranks": {
+            "bm25": 9,
+            "hybrid": 3
+          }
+        },
+        "4": {
+          "ids": [
+            "MRK_2024_Item7_118"
+          ],
+          "ranks": {
+            "bm25": 1
+          }
+        },
+        "5": {
+          "ids": [
+            "UNH_2023_Item7_009"
+          ],
+          "ranks": {
+            "dense": 4,
+            "rerank": 1
+          }
+        },
+        "6": {
+          "ids": [
+            "UNH_2024_Item7_019"
+          ],
+          "ranks": {
+            "rerank": 3
+          }
+        },
+        "7": {
+          "ids": [
+            "BMY_2023_Item7_059"
+          ],
+          "ranks": {
+            "bm25": 2
+          }
+        },
+        "8": {
+          "ids": [
+            "UNH_2025_Item7_017"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "dense": 5,
+            "hybrid": 2
+          }
+        },
+        "9": {
+          "ids": [
+            "UNH_2023_Item7_011"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "dense": 7,
+            "hybrid": 1
+          }
+        },
+        "10": {
+          "ids": [
+            "UNH_2023_Item7_015"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        }
+      }
+    },
+    "q26": {
+      "n_pooled": 10,
+      "n_union": 22,
+      "passages": {
+        "1": {
+          "ids": [
+            "LLY_2023_Item1_007"
+          ],
+          "ranks": {
+            "bm25": 8,
+            "hybrid": 4
+          }
+        },
+        "2": {
+          "ids": [
+            "LLY_2024_Item1_001",
+            "LLY_2025_Item1_001"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "rerank": 4
+          }
+        },
+        "3": {
+          "ids": [
+            "AMGN_2025_Item1_004"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "hybrid": 2,
+            "rerank": 6
+          }
+        },
+        "4": {
+          "ids": [
+            "ABBV_2023_Item1_011"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "5": {
+          "ids": [
+            "ABBV_2023_Item1_012"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 7
+          }
+        },
+        "6": {
+          "ids": [
+            "LLY_2023_Item1_001"
+          ],
+          "ranks": {
+            "bm25": 9,
+            "hybrid": 3,
+            "rerank": 8
+          }
+        },
+        "7": {
+          "ids": [
+            "LLY_2023_Item1_002"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 1,
+            "rerank": 1
+          }
+        },
+        "8": {
+          "ids": [
+            "ABBV_2024_Item1_008"
+          ],
+          "ranks": {
+            "dense": 4,
+            "hybrid": 5
+          }
+        },
+        "9": {
+          "ids": [
+            "LLY_2024_Item1_002",
+            "LLY_2025_Item1_002"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "rerank": 2
+          }
+        },
+        "10": {
+          "ids": [
+            "ABBV_2025_Item1_008"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 6
+          }
+        }
+      }
+    },
+    "q27": {
+      "n_pooled": 10,
+      "n_union": 20,
+      "passages": {
+        "1": {
+          "ids": [
+            "HCA_2023_Item1_071"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 9,
+            "rerank": 8
+          }
+        },
+        "2": {
+          "ids": [
+            "HCA_2023_Item7_009"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 10,
+            "rerank": 10
+          }
+        },
+        "3": {
+          "ids": [
+            "HCA_2023_Item7_039"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "rerank": 9
+          }
+        },
+        "4": {
+          "ids": [
+            "HCA_2023_Item7_040"
+          ],
+          "ranks": {
+            "bm25": 9,
+            "hybrid": 7,
+            "rerank": 5
+          }
+        },
+        "5": {
+          "ids": [
+            "HCA_2024_Item1_070"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 4,
+            "rerank": 7
+          }
+        },
+        "6": {
+          "ids": [
+            "HCA_2025_Item7_044"
+          ],
+          "ranks": {
+            "hybrid": 5,
+            "rerank": 4
+          }
+        },
+        "7": {
+          "ids": [
+            "HCA_2024_Item7_041"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "dense": 4,
+            "hybrid": 1,
+            "rerank": 1
+          }
+        },
+        "8": {
+          "ids": [
+            "HCA_2025_Item1_075"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 3,
+            "rerank": 3
+          }
+        },
+        "9": {
+          "ids": [
+            "HCA_2023_Item1_070"
+          ],
+          "ranks": {
+            "bm25": 4,
+            "dense": 3,
+            "hybrid": 2,
+            "rerank": 2
+          }
+        },
+        "10": {
+          "ids": [
+            "HCA_2023_Item7_033"
+          ],
+          "ranks": {
+            "dense": 5
+          }
+        }
+      }
+    },
+    "q28": {
+      "n_pooled": 10,
+      "n_union": 30,
+      "passages": {
+        "1": {
+          "ids": [
+            "HCA_2023_Item1_148"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 2
+          }
+        },
+        "2": {
+          "ids": [
+            "MRK_2025_Item1_027"
+          ],
+          "ranks": {
+            "dense": 2,
+            "rerank": 3
+          }
+        },
+        "3": {
+          "ids": [
+            "MOH_2024_Item1_067"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        },
+        "4": {
+          "ids": [
+            "HCA_2023_Item1_150"
+          ],
+          "ranks": {
+            "bm25": 2
+          }
+        },
+        "5": {
+          "ids": [
+            "MRK_2023_Item1_038"
+          ],
+          "ranks": {
+            "dense": 4,
+            "rerank": 4
+          }
+        },
+        "6": {
+          "ids": [
+            "HUM_2024_Item1_051"
+          ],
+          "ranks": {
+            "hybrid": 1
+          }
+        },
+        "7": {
+          "ids": [
+            "MRK_2024_Item1_024"
+          ],
+          "ranks": {
+            "dense": 1,
+            "rerank": 1
+          }
+        },
+        "8": {
+          "ids": [
+            "AMGN_2025_Item1A_063"
+          ],
+          "ranks": {
+            "bm25": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "HUM_2023_Item1_062"
+          ],
+          "ranks": {
+            "hybrid": 3,
+            "rerank": 7
+          }
+        },
+        "10": {
+          "ids": [
+            "MOH_2023_Item1_002"
+          ],
+          "ranks": {
+            "dense": 3,
+            "rerank": 10
+          }
+        }
+      }
+    },
+    "q29": {
+      "n_pooled": 10,
+      "n_union": 29,
+      "passages": {
+        "1": {
+          "ids": [
+            "ABT_2023_Item7_075"
+          ],
+          "ranks": {
+            "bm25": 3,
+            "hybrid": 5
+          }
+        },
+        "2": {
+          "ids": [
+            "CVS_2023_Item1_043"
+          ],
+          "ranks": {
+            "rerank": 4
+          }
+        },
+        "3": {
+          "ids": [
+            "BMY_2023_Item7_011"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 4
+          }
+        },
+        "4": {
+          "ids": [
+            "CNC_2023_Item1_068"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 1
+          }
+        },
+        "5": {
+          "ids": [
+            "ABBV_2025_Item7_014"
+          ],
+          "ranks": {
+            "dense": 4
+          }
+        },
+        "6": {
+          "ids": [
+            "CNC_2023_Item1_067"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "hybrid": 3
+          }
+        },
+        "7": {
+          "ids": [
+            "ABBV_2023_Item7_014"
+          ],
+          "ranks": {
+            "dense": 2,
+            "hybrid": 6,
+            "rerank": 3
+          }
+        },
+        "8": {
+          "ids": [
+            "CVS_2025_Item1_039"
+          ],
+          "ranks": {
+            "hybrid": 2,
+            "rerank": 1
+          }
+        },
+        "9": {
+          "ids": [
+            "ABBV_2024_Item7_014"
+          ],
+          "ranks": {
+            "dense": 3,
+            "hybrid": 8,
+            "rerank": 8
+          }
+        },
+        "10": {
+          "ids": [
+            "CVS_2024_Item1_039"
+          ],
+          "ranks": {
+            "rerank": 2
+          }
+        }
+      }
+    },
+    "q30": {
+      "n_pooled": 10,
+      "n_union": 26,
+      "passages": {
+        "1": {
+          "ids": [
+            "MRK_2024_Item1A_048"
+          ],
+          "ranks": {
+            "bm25": 8,
+            "hybrid": 6,
+            "rerank": 1
+          }
+        },
+        "2": {
+          "ids": [
+            "MRK_2025_Item1A_049"
+          ],
+          "ranks": {
+            "bm25": 5,
+            "dense": 7,
+            "hybrid": 1,
+            "rerank": 2
+          }
+        },
+        "3": {
+          "ids": [
+            "CVS_2023_Item1_106"
+          ],
+          "ranks": {
+            "dense": 4
+          }
+        },
+        "4": {
+          "ids": [
+            "ELV_2025_Item7_018"
+          ],
+          "ranks": {
+            "bm25": 2,
+            "rerank": 5
+          }
+        },
+        "5": {
+          "ids": [
+            "CVS_2024_Item1_136"
+          ],
+          "ranks": {
+            "dense": 1,
+            "hybrid": 2,
+            "rerank": 8
+          }
+        },
+        "6": {
+          "ids": [
+            "MRK_2024_Item7_014"
+          ],
+          "ranks": {
+            "bm25": 3
+          }
+        },
+        "7": {
+          "ids": [
+            "MRK_2025_Item7_017"
+          ],
+          "ranks": {
+            "bm25": 1,
+            "hybrid": 3,
+            "rerank": 4
+          }
+        },
+        "8": {
+          "ids": [
+            "MRK_2024_Item7_015"
+          ],
+          "ranks": {
+            "hybrid": 9,
+            "rerank": 3
+          }
+        },
+        "9": {
+          "ids": [
+            "ELV_2023_Item1_059"
+          ],
+          "ranks": {
+            "dense": 3
+          }
+        },
+        "10": {
+          "ids": [
+            "ABBV_2025_Item7_006"
+          ],
+          "ranks": {
+            "dense": 2
+          }
+        }
+      }
+    }
+  }
+}
