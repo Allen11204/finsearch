@@ -281,6 +281,15 @@ python -m rag.answer "Why did medical costs increase in 2023?"    # cited answer
 A question whose answer isn't in the data (e.g. `"What was Apple's revenue in 2023?"`) should
 return "I couldn't find this in the filings."
 
+### 7. Web demo
+
+```bash
+python -m uvicorn api.main:app      # then open http://localhost:8000
+```
+
+A single page (`frontend/index.html`) with search, a method switch, and cited answers. Filters,
+the Redis cache, and the React frontend are still to do.
+
 ---
 
 ## 📐 Data contracts

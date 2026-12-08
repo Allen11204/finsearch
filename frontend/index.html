@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinSearch</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='13' cy='13' r='9' fill='none' stroke='%2357e0ff' stroke-width='4'/><path d='M20 20l9 9' stroke='%239b7bff' stroke-width='5' stroke-linecap='round'/></svg>">
+<style>
+  :root {
+    --bg: #070b16; --panel: rgba(17, 24, 44, .88); --line: rgba(148, 170, 255, .18);
+    --text: #e8ecf8; --muted: #93a0c2; --cyan: #57e0ff; --violet: #9b7bff; --gold: #ffcf5c; --error: #ff8a8a;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); line-height: 1.6;
+         font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+
+  /* Background: two slow gradient glows (CSS, cheap) under an interactive canvas */
+  .glow { position: fixed; z-index: -2; width: 90vmax; height: 90vmax; border-radius: 50%; pointer-events: none; }
+  .glow.a { top: -45vmax; left: -30vmax; background: radial-gradient(closest-side, rgba(87,224,255,.16), transparent); animation: drift 24s ease-in-out infinite alternate; }
+  .glow.b { bottom: -50vmax; right: -30vmax; background: radial-gradient(closest-side, rgba(155,123,255,.22), transparent); animation: drift 30s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+  header { text-align: center; }
+  h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 4.2rem); letter-spacing: -.04em; line-height: 1.1;
+       background: linear-gradient(100deg, var(--cyan), #fff 45%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .subtitle { color: var(--muted); margin: .4rem 0 0; }
+
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  form { margin-top: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: .75rem; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  #query { width: 100%; background: transparent; border: 0; font-size: 1.15rem; padding: .7rem .75rem; }
+  #query:focus { outline: none; }
+  form:focus-within { border-color: rgba(87,224,255,.55); }
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; border-top: 1px solid var(--line); padding-top: .75rem; }
+  .controls label { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .85rem; margin-right: auto; }
+  select { background: #131b33; border: 1px solid var(--line); border-radius: 10px; padding: .4rem .6rem; }
+  .btn { border-radius: 12px; padding: .55rem 1.4rem; border: 1px solid var(--line); background: #18213d; font-weight: 600; transition: transform .15s, box-shadow .15s; }
+  .btn.primary { border: 0; color: #06101f; background: linear-gradient(100deg, var(--cyan), var(--violet)); }
+  .btn:hover:enabled { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(87,224,255,.25); }
+  .btn:disabled { opacity: .45; cursor: wait; }
+
+  .examples { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1rem; }
+  .chip { background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: .3rem .9rem; color: var(--muted); font-size: .85rem; }
+  .chip:hover { color: var(--text); border-color: var(--cyan); }
+
+  #status { text-align: center; color: var(--muted); min-height: 1.6rem; margin: 1.25rem 0 .5rem; }
+  #status.error { color: var(--error); }
+
+  /* Loading: playable particle field */
+  #loader { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  #field { display: block; width: 100%; height: clamp(16rem, 55vh, 26rem);touch-action: none; cursor: crosshair; }
+  .hud { position: absolute; left: 1rem; right: 1rem; display: flex; justify-content: space-between; gap: 1rem; pointer-events: none; font-size: .85rem; color: var(--muted); }
+  .hud.top { top: .8rem; }
+  .hud b { color: var(--gold); font-variant-numeric: tabular-nums; }
+  #clock { color: var(--text); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .explain { border-top: 1px solid var(--line); padding: .8rem 1rem; text-align: center; }
+  .explain small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; }
+
+  #answer { position: relative; background: var(--panel); border: 1px solid transparent; border-radius: 20px; padding: 1.5rem; font-size: 1.1rem; white-space: pre-wrap;
+            background: linear-gradient(#111830, #111830) padding-box, linear-gradient(120deg, var(--cyan), var(--violet)) border-box; animation: rise .5s both; }
+  .cite { background: rgba(87,224,255,.14); border: 1px solid rgba(87,224,255,.4); border-radius: 7px; padding: 0 .35rem; margin: 0 .1rem; color: var(--cyan); font-size: .9rem; font-weight: 700; }
+  .cite:hover { background: var(--cyan); color: #06101f; }
+  h2 { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; margin: 2rem 0 .5rem; }
+  .passage { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.25rem; margin: .8rem 0; animation: rise .45s both; transition: border-color .25s, box-shadow .25s; }
+  .passage:hover { border-color: rgba(155,123,255,.55); }
+  .passage.highlight { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(87,224,255,.25), 0 0 40px rgba(87,224,255,.2); }
+  .meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .55rem; font-size: .75rem; color: var(--muted); }
+  .meta span { background: rgba(148,170,255,.1); border-radius: 6px; padding: .1rem .5rem; }
+  .meta span:first-child { color: #06101f; background: var(--cyan); font-weight: 700; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+  #motion { position: fixed; right: 1rem; bottom: 1rem; font-size: .75rem; background: var(--panel); }
+
+  @media (prefers-reduced-motion: reduce) { .glow, .passage, #answer { animation: none; } }
+</style>
+</head>
+<body>
+<div class="glow a"></div>
+<div class="glow b"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <h1>FinSearch</h1>
+    <p class="subtitle">Search and cited Q&amp;A over SEC 10-K filings · UnitedHealth, FY2023</p>
+  </header>
+
+  <form id="form">
+    <input id="query" required maxlength="500" autocomplete="off" placeholder="Ask about the filing…" aria-label="Question or search terms">
+    <div class="controls">
+      <label>Search method
+        <select id="method">
+          <option value="bm25">BM25 (keyword)</option>
+          <option value="dense">Dense (semantic)</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="rerank" selected>Hybrid + rerank</option>
+        </select>
+      </label>
+      <button class="btn" name="action" value="search">Search</button>
+      <button class="btn primary" name="action" value="ask" title="Always uses hybrid + rerank">Ask</button>
+    </div>
+  </form>
+
+  <div class="examples">
+    <button type="button" class="chip">Why did medical costs increase in 2023?</button>
+    <button type="button" class="chip">What risks does UnitedHealth face from regulation?</button>
+    <button type="button" class="chip">What was Apple's revenue in 2023?</button>
+  </div>
+
+  <p id="status" role="status"></p>
+
+  <section id="loader" hidden>
+    <canvas id="field" aria-label="Particle toy to play with while you wait"></canvas>
+    <div class="hud top">
+      <span>Hold to pull · release to burst · catch the gold: <b id="score">0</b></span>
+      <span id="clock">0 s</span>
+    </div>
+    <div class="explain">
+      <small id="explain-title"></small>
+      <span id="explain-text"></span>
+    </div>
+  </section>
+
+  <div id="answer" hidden></div>
+  <h2 id="heading" hidden></h2>
+  <div id="passages"></div>
+</main>
+
+<button type="button" class="btn" id="motion">Motion: on</button>
+
+<script>
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2;
+const random = (min, max) => min + Math.random() * (max - min);
+
+/* ---------- Animation ---------- */
+
+let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function fitCanvas(canvas) {
+  // Capped pixel ratio: the language model needs the CPU more than the animation needs sharpness
+  const ratio = Math.min(devicePixelRatio || 1, 1.5);
+  const { width, height } = canvas.getBoundingClientRect();
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  return { ctx, width, height };
+}
+
+function dot(ctx, x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, TAU);
+  ctx.fill();
+}
+
+// Background: a drifting network that links to the pointer and ripples on click
+const sky = { nodes: [], ripples: [], pointer: null };
+
+function resizeSky() {
+  Object.assign(sky, fitCanvas($("sky")));
+  const count = Math.min(80, Math.round(sky.width * sky.height / 16000));
+  sky.nodes = Array.from({ length: count }, () => ({
+    x: random(0, sky.width), y: random(0, sky.height), vx: random(-.4, .4), vy: random(-.4, .4),
+  }));
+}
+
+function link(ctx, a, b, reach, rgb) {
+  const distance = Math.hypot(a.x - b.x, a.y - b.y);
+  if (distance > reach) return;
+  ctx.strokeStyle = `rgba(${rgb},${.35 * (1 - distance / reach)})`;
+  ctx.beginPath();
+  ctx.moveTo(a.x, a.y);
+  ctx.lineTo(b.x, b.y);
+  ctx.stroke();
+}
+
+function drawSky(step) {
+  const { ctx, width, height, nodes, pointer } = sky;
+  ctx.clearRect(0, 0, width, height);
+  sky.ripples = sky.ripples.filter(r => r.radius < 260);
+  for (const r of sky.ripples) {
+    r.radius += 7 * step;
+    ctx.strokeStyle = `rgba(87,224,255,${.5 * (1 - r.radius / 260)})`;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, Math.max(0, r.radius), 0, TAU);
+    ctx.stroke();
+  }
+  nodes.forEach((n, i) => {
+    for (const r of sky.ripples) {
+      const dx = n.x - r.x, dy = n.y - r.y, d = Math.hypot(dx, dy) || 1;
+      if (Math.abs(d - r.radius) < 16) { n.vx += dx / d * .8; n.vy += dy / d * .8; }
+    }
+    // Ease back to a gentle drift after being pushed
+    const speed = Math.hypot(n.vx, n.vy);
+    if (speed > .5) { n.vx *= .96; n.vy *= .96; }
+    n.x = (n.x + n.vx * step + width) % width;
+    n.y = (n.y + n.vy * step + height) % height;
+    for (let j = i + 1; j < nodes.length; j++) link(ctx, n, nodes[j], 115, "148,170,255");
+    if (pointer) link(ctx, n, pointer, 180, "87,224,255");
+    dot(ctx, n.x, n.y, 1.6, "rgba(180,200,255,.6)");
+  });
+}
+
+// Loading toy: one dot per passage (150) orbiting a scanner, plus gold pieces to catch
+const field = { dots: [], gold: [], sparks: [], pointer: null, holding: false, beam: 0, score: 0, active: false };
+
+function newGold() {
+  return { x: random(40, field.width - 40), y: random(70, field.height - 40), vx: random(-1.4, 1.4), vy: random(-1.4, 1.4) };
+}
+
+function startField() {
+  Object.assign(field, fitCanvas($("field")));
+  const cx = field.width / 2, cy = field.height / 2;
+  const maxRadius = Math.min(field.width, field.height) / 2 - 20;
+  field.dots = Array.from({ length: 150 }, (_, i) => ({
+    angle: random(0, TAU), orbit: 45 + (maxRadius - 45) * Math.sqrt((i + 1) / 150),
+    speed: random(.003, .009), x: cx + random(-cx, cx), y: cy + random(-cy, cy), vx: 0, vy: 0, lit: 0,
+  }));
+  field.gold = [newGold(), newGold(), newGold()];
+  field.sparks = [];
+  field.active = true;
+  field.holding = false;
+  field.pointer = null;
+  field.score = 0;
+  $("score").textContent = 0;
+}
+
+function burst(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const angle = random(0, TAU), speed = random(1, 5);
+    field.sparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color });
+  }
+}
+
+function drawField(step) {
+  const { ctx, width, height, pointer, holding } = field;
+  const cx = width / 2, cy = height / 2;
+  // Translucent clear leaves short trails
+  ctx.fillStyle = "rgba(11,17,34,.32)";
+  ctx.fillRect(0, 0, width, height);
+
+  field.beam = (field.beam + .025 * step) % TAU;
+  const reach = Math.min(width, height) / 2 - 10;
+  for (let i = 0; i < 14; i++) {
+    ctx.strokeStyle = `rgba(87,224,255,${.2 * (1 - i / 14)})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(field.beam - i * .035) * reach, cy + Math.sin(field.beam - i * .035) * reach);
+    ctx.stroke();
+  }
+  ctx.lineWidth = 1;
+
+  for (const d of field.dots) {
+    d.angle += d.speed * step;
+    const tx = cx + Math.cos(d.angle) * d.orbit, ty = cy + Math.sin(d.angle) * d.orbit;
+    d.vx += (tx - d.x) * .006 * step;
+    d.vy += (ty - d.y) * .006 * step;
+    if (pointer) {
+      const dx = pointer.x - d.x, dy = pointer.y - d.y, distance = Math.hypot(dx, dy) || 1;
+      const range = holding ? 220 : 70;
+      if (distance < range) {
+        const force = (holding ? .9 : -.7) * (1 - distance / range);
+        d.vx += dx / distance * force * step;
+        d.vy += dy / distance * force * step;
+      }
+    }
+    d.vx *= .93;
+    d.vy *= .93;
+    d.x += d.vx * step;
+    d.y += d.vy * step;
+
+    const gap = Math.abs(Math.atan2(Math.sin(d.angle - field.beam), Math.cos(d.angle - field.beam)));
+    if (gap < .06) d.lit = 1;
+    d.lit = Math.max(0, d.lit - .018 * step);
+    dot(ctx, d.x, d.y, 2 + d.lit * 2.5, d.lit > .05 ? `rgba(87,224,255,${.45 + d.lit * .55})` : "rgba(155,123,255,.65)");
+  }
+
+  dot(ctx, cx, cy, 16 + Math.sin(field.beam * 4) * 3, "rgba(155,123,255,.35)");
+  dot(ctx, cx, cy, 7, "#e8ecf8");
+
+  for (const g of field.gold) {
+    g.x += g.vx * step;
+    g.y += g.vy * step;
+    if (g.x < 12 || g.x > width - 12) g.vx = Math.sign(width / 2 - g.x) * Math.abs(g.vx);
+    if (g.y < 45 || g.y > height - 12) g.vy = Math.sign(height / 2 - g.y) * Math.abs(g.vy);
+    dot(ctx, g.x, g.y, 14, "rgba(255,207,92,.2)");
+    dot(ctx, g.x, g.y, 6, "#ffcf5c");
+  }
+
+  field.sparks = field.sparks.filter(s => s.life > 0);
+  for (const s of field.sparks) {
+    s.x += s.vx * step;
+    s.y += s.vy * step;
+    s.life -= .03 * step;
+    dot(ctx, s.x, s.y, Math.max(0, s.life * 2.5), s.color);
+  }
+}
+
+// One loop for both canvases, limited to about 30 frames per second
+let last = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (now - last < 32) return;
+  const step = Math.min((now - last) / 16.7, 3);
+  last = now;
+  if (motion) drawSky(step);
+  // The toy keeps running with motion off, since the user is the one playing with it
+  if (field.active) drawField(step);
+}
+
+const localPoint = event => {
+  const box = $("field").getBoundingClientRect();
+  return { x: event.clientX - box.left, y: event.clientY - box.top };
+};
+
+$("field").addEventListener("pointerdown", event => {
+  const p = localPoint(event);
+  field.pointer = p;
+  const caught = field.gold.findIndex(g => Math.hypot(g.x - p.x, g.y - p.y) < 26);
+  if (caught >= 0) {
+    burst(field.gold[caught].x, field.gold[caught].y, "#ffcf5c", 24);
+    field.gold[caught] = newGold();
+    $("score").textContent = ++field.score;
+  } else {
+    field.holding = true;
+    $("field").setPointerCapture(event.pointerId);
+  }
+});
+$("field").addEventListener("pointermove", event => field.pointer = localPoint(event));
+$("field").addEventListener("pointerleave", () => { if (!field.holding) field.pointer = null; });
+for (const type of ["pointerup", "pointercancel"]) {
+  $("field").addEventListener(type, () => {
+    if (field.holding && field.pointer) {
+      burst(field.pointer.x, field.pointer.y, "#57e0ff", 30);
+      for (const d of field.dots) {
+        const dx = d.x - field.pointer.x, dy = d.y - field.pointer.y, distance = Math.hypot(dx, dy) || 1;
+        if (distance < 160) { d.vx += dx / distance * 14; d.vy += dy / distance * 14; d.lit = 1; }
+      }
+    }
+    field.holding = false;
+  });
+}
+
+addEventListener("pointermove", event => sky.pointer = { x: event.clientX, y: event.clientY });
+document.documentElement.addEventListener("pointerleave", () => sky.pointer = null);
+addEventListener("pointerdown", event => {
+  if (motion && !event.target.closest("form, button, #loader, #answer, .passage")) {
+    sky.ripples.push({ x: event.clientX, y: event.clientY, radius: 0 });
+  }
+});
+addEventListener("resize", () => {
+  resizeSky();
+  drawSky(0);
+  if (field.active) Object.assign(field, fitCanvas($("field")));
+});
+
+function showMotion() {
+  $("motion").textContent = "Motion: " + (motion ? "on" : "off");
+  document.querySelectorAll(".glow").forEach(g => g.style.animationPlayState = motion ? "running" : "paused");
+}
+$("motion").onclick = () => { motion = !motion; showMotion(); };
+
+resizeSky();
+drawSky(0);
+showMotion();
+requestAnimationFrame(frame);
+
+/* ---------- Loading panel ---------- */
+
+// Explains the pipeline in rotation. It is not a progress report: the API doesn't send one.
+const STEPS = {
+  bm25: "BM25 looks for your words, and rare words count for more.",
+  dense: "Dense search compares the meaning of your query with each passage.",
+  fusion: "Rank fusion merges the keyword list and the meaning list.",
+  rerank: "A cross-encoder re-reads the top 50 candidates and keeps the best.",
+  write: "A model on this computer writes the answer from 5 passages. This is the slow part.",
+};
+const PIPELINES = {
+  bm25: ["bm25"], dense: ["dense"], hybrid: ["bm25", "dense", "fusion"],
+  rerank: ["bm25", "dense", "fusion", "rerank"], ask: ["bm25", "dense", "fusion", "rerank", "write"],
+};
+
+function showLoader(kind) {
+  const started = Date.now();
+  const steps = PIPELINES[kind];
+  const update = () => {
+    const seconds = Math.floor((Date.now() - started) / 1000);
+    const i = Math.floor(seconds / 5) % steps.length;
+    $("clock").textContent = seconds + " s";
+    $("explain-title").textContent = `How it works · ${i + 1} of ${steps.length}`;
+    $("explain-text").textContent = STEPS[steps[i]];
+  };
+  let timer;
+  // Short delay so fast searches don't flash the panel
+  const delay = setTimeout(() => {
+    $("loader").hidden = false;
+    startField();
+    update();
+    $("loader").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    timer = setInterval(update, 500);
+  }, 300);
+
+  return () => {
+    clearTimeout(delay);
+    clearInterval(timer);
+    field.active = false;
+    $("loader").hidden = true;
+  };
+}
+
+/* ---------- Search and ask ---------- */
+
+// Filing text and model output are added with textContent only, never as HTML
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function showPassages(heading, passages, label) {
+  $("heading").textContent = heading;
+  $("heading").hidden = false;
+  $("passages").replaceChildren(...passages.map((p, i) => {
+    const card = element("article", "passage");
+    card.style.animationDelay = i * 70 + "ms";
+    const tags = [label(p, i), p.id, p.section];
+    if (p.score !== undefined && p.rerank_score === undefined) tags.push("score " + p.score.toFixed(4));
+    const meta = element("div", "meta");
+    meta.append(...tags.map(t => element("span", "", t)));
+    card.append(meta, element("div", "", p.text));
+    if (p.n !== undefined) card.id = "passage-" + p.n;
+    return card;
+  }));
+}
+
+function highlight(n) {
+  document.querySelectorAll(".passage").forEach(c => c.classList.remove("highlight"));
+  const card = $("passage-" + n);
+  card.classList.add("highlight");
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function showAnswer(data) {
+  const cited = new Set(data.citations.map(c => c.n));
+  // split() with a capture group alternates text and citation numbers
+  const parts = data.answer.split(/\[(\d+)\]/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (!cited.has(Number(part))) return "[" + part + "]";
+    const button = element("button", "cite", "[" + part + "]");
+    button.type = "button";
+    button.onclick = () => highlight(Number(part));
+    return button;
+  });
+  $("answer").replaceChildren(...parts);
+  $("answer").hidden = false;
+  if (data.citations.length) showPassages("Cited passages", data.citations, p => "[" + p.n + "]");
+}
+
+async function request(url, options) {
+  const response = await fetch(url, options);
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(typeof body?.detail === "string" ? body.detail : "Request failed (" + response.status + ")");
+  }
+  return body;
+}
+
+document.querySelectorAll(".chip").forEach(chip => chip.onclick = () => {
+  $("query").value = chip.textContent;
+  $("query").focus();
+});
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const asking = event.submitter?.value === "ask";
+  const query = $("query").value.trim();
+  if (!query) return;
+
+  const buttons = document.querySelectorAll("form .btn");
+  buttons.forEach(b => b.disabled = true);
+  $("answer").hidden = true;
+  $("heading").hidden = true;
+  $("passages").replaceChildren();
+  $("status").className = "";
+  $("status").textContent = asking ? "Writing an answer…" : "Searching…";
+
+  const method = $("method").value;
+  const started = Date.now();
+  const elapsed = digits => ((Date.now() - started) / 1000).toFixed(digits);
+  const hideLoader = showLoader(asking ? "ask" : method);
+
+  try {
+    if (asking) {
+      const data = await request("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: query }),
+      });
+      hideLoader();
+      showAnswer(data);
+      const invalid = data.invalid_citations.length ? " Invalid citations: " + data.invalid_citations.join(", ") : "";
+      $("status").textContent = "Answered in " + elapsed(0) + " s." + invalid;
+    } else {
+      const data = await request("/search?" + new URLSearchParams({ q: query, method }));
+      hideLoader();
+      showPassages("Results", data.results, (p, i) => "#" + (i + 1));
+      $("status").textContent = data.results.length + " passages in " + elapsed(1) + " s.";
+    }
+  } catch (error) {
+    hideLoader();
+    $("status").className = "error";
+    $("status").textContent = error.message;
+  } finally {
+    buttons.forEach(b => b.disabled = false);
+  }
+});
+</script>
+</body>
+</html>

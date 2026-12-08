@@ -3,3 +3,5 @@ beautifulsoup4
 opensearch-py
 sentence-transformers
 ollama
+fastapi
+uvicorn
