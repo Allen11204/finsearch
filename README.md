@@ -48,20 +48,19 @@ I couldn't find this in the filings.
 
 ---
 
-## 📊 Status
+## 📊 At a glance
 
-| Part | Status | Owner |
-|---|---|---|
-| Ingestion: download, text extraction, section extraction, chunking | ✅ Done (1 filing: UnitedHealth FY2023) | Allen |
-| Indexing: BM25 + dense vectors in OpenSearch | ✅ Done | Allen |
-| Retrieval: BM25, dense, hybrid (RRF) | ✅ Done | Allen |
-| Reranking: cross-encoder | ✅ Done | Allen |
-| RAG: cited answers with a local LLM | ✅ Done (first version) | Allen |
-| Scale data to ~15 companies × 3 years | ⬜ To do | Werner |
-| Evaluation: test queries, relevance labels, nDCG@10 / MRR | ⬜ To do | Werner |
-| API (FastAPI) + Redis cache | ⬜ To do | Chris |
-| Frontend (React) | ⬜ To do | Chris |
-| Docker Compose for the whole system, deployment | ⬜ To do | Allen |
+| | |
+|---|---|
+| Corpus | 10-K filings of 15 healthcare companies (insurers, pharma, providers), fiscal years 2023–2025 |
+| Sections | Item 1 (Business), Item 1A (Risk Factors), Item 7 (MD&A) |
+| Index | 11,851 passages of 200 words, BM25 + 384-d dense vectors in OpenSearch |
+| Retrieval | BM25, dense, hybrid (RRF), hybrid + cross-encoder rerank |
+| Answers | RAG with a local LLM (Qwen3 8B via Ollama); every claim cites a passage |
+| Interface | FastAPI + single-page web demo, Redis cache |
+| Evaluation | 30 test questions, LLM-judged relevance, nDCG@10 / MRR / Recall@10 ([results](#-evaluation-results)) |
+
+Companies: UNH, ELV, CI, HUM, CNC, MOH, CVS, HCA, PFE, MRK, LLY, ABBV, BMY, AMGN, ABT.
 
 ---
 
@@ -72,14 +71,14 @@ I couldn't find this in the filings.
 ```mermaid
 flowchart LR
     subgraph ING["ingestion/"]
-        A["SEC EDGAR<br/>10-K HTML"] --> B["extract_text.py<br/>HTML → plain text"]
+        A0["download.py<br/>EDGAR submissions API<br/>15 companies × 3 years"] --> B["extract_text.py<br/>HTML → plain text"]
         B --> C["extract_sections.py<br/>Items 1, 1A, 7"]
         C --> D["chunk.py<br/>200 words, 50 overlap<br/>+ metadata"]
     end
     subgraph IDX["indexing/"]
-        E["index_chunks.py<br/>embed with models/embeddings.py<br/>bge-small, 384-d"]
+        E0["embed.py<br/>bge-small, 384-d<br/>cached to disk"] --> E["index_chunks.py<br/>bulk-write to OpenSearch"]
     end
-    D --> E
+    D --> E0
     E --> F[("OpenSearch index<br/>text: BM25<br/>embedding: HNSW")]
 ```
 
@@ -104,29 +103,8 @@ flowchart LR
     V --> A(["Answer + cited passages"])
 ```
 
-### Who owns what
-
-```mermaid
-flowchart TB
-    subgraph W["Werner: data + evaluation"]
-        W1["Scale to ~15 companies × 3 years"]
-        W2["Test queries + labels"]
-        W3["nDCG@10 / MRR / Recall@10"]
-    end
-    subgraph A["Allen: core pipeline + integration"]
-        A1["Ingestion + indexing"]
-        A2["search/ + rag/"]
-        A3["Docker Compose + deployment"]
-    end
-    subgraph C["Chris: API + frontend"]
-        C1["FastAPI + Redis cache"]
-        C2["React UI"]
-    end
-    W1 --> A1
-    A2 --> C1 --> C2
-    A2 --> W3
-    W2 --> W3
-```
+The web demo (`api/main.py` + `frontend/index.html`) calls these same functions; reranked results
+and RAG answers are cached in Redis.
 
 ---
 
@@ -145,16 +123,65 @@ flowchart TB
 
 ---
 
-## 🧭 Design decisions
+## 📈 Evaluation results
 
-> [!IMPORTANT]
-> These are settled. Please don't change them without raising it with the team first, because
-> other parts (labels, cached results, the API) depend on them.
+30 test questions: 10 **terminology** (worded like the filings), 10 **natural** (everyday wording),
+10 **unanswerable** (answer not in the corpus). Scores below are over the 20 answerable questions,
+at k = 10. Full numbers: [`results/metrics.json`](results/metrics.json),
+per question: [`results/metrics_per_question.csv`](results/metrics_per_question.csv),
+browsable answers and judgments: [`results/explorer.html`](results/explorer.html) (open locally).
+
+| Method | nDCG@10 | MRR | Recall@10 |
+|---|---|---|---|
+| BM25 | 0.36 | 0.37 | 0.43 |
+| Dense | 0.48 | 0.58 | 0.60 |
+| Hybrid (RRF) | 0.52 | 0.61 | 0.63 |
+| **Hybrid + rerank** | **0.63** | **0.66** | **0.72** |
+
+nDCG@10 by question type:
+
+| Method | Terminology | Natural |
+|---|---|---|
+| BM25 | 0.49 | 0.24 |
+| Dense | 0.52 | 0.45 |
+| Hybrid (RRF) | 0.58 | 0.46 |
+| Hybrid + rerank | 0.70 | 0.56 |
+
+- Each stage improves on the one before; reranking gives the largest single gain.
+- BM25 drops most on natural questions (0.49 → 0.24): everyday wording doesn't match filing
+  vocabulary. Dense retrieval holds up much better, which is why hybrid combines the two.
+
+**Latency** (median, 11,851 passages, NVIDIA RTX 4060): BM25 51 ms, dense 168 ms, hybrid 124 ms,
+hybrid + rerank 219 ms, full RAG answer 5.6 s. On a CPU-only laptop an uncached RAG answer took
+154 s; the Redis cache serves it again in 0.29 s ([`results/cache_latency.txt`](results/cache_latency.txt)).
+
+<details>
+<summary><b>How relevance was judged</b></summary>
+
+- **Pooling:** for each question, the top 10 of all four methods are merged and 10 passages are
+  taken round-robin by rank, so no method is favoured (`evaluation/build_judge_input.py`).
+- **Blind judging:** an LLM judge sees only the question and the shuffled passage texts (no ids,
+  methods, or scores) and ranks the 10 passages from most to least relevant, with a justification.
+  20 judgments were checked by hand.
+- **Grades:** rank 1 → 3, ranks 2–3 → 2, ranks 4–6 → 1, ranks 7–10 → 0 (used by nDCG). For MRR
+  and Recall, ranks 1–3 count as relevant.
+- **Limitations:** the judge always ranks all 10, so every question has exactly 3 relevant
+  passages; passages outside the judged pool count as not relevant, so all scores are lower bounds.
+  See `assumptions` in `results/metrics.json`.
+
+Reproduce: `python -m evaluation.run_queries` → `python -m evaluation.build_judge_input` →
+judge → `python -m evaluation.metrics` → `python -m evaluation.build_explorer`.
+
+</details>
+
+---
+
+## 🧭 Design decisions
 
 | Area | Decision | Reason |
 |---|---|---|
 | Sections | Items 1 (Business), 1A (Risk Factors), 7 (MD&A) | Cover business, risk, and performance questions; skip TOC and financial-table noise |
-| Section finding | Regex on uppercase headings (`^ITEM\s+7\.`), fail loudly if not found | Simple, transparent, shows which filing broke |
+| Section finding | Case-insensitive regex on item number + title (e.g. `Item 7. Management's Discussion`); cross-references are skipped and the longest span wins, which rules out table-of-contents entries; sections under 1,000 characters are flagged in `sections_report.csv` | Works across 15 companies' heading styles; problem filings are visible for review |
 | Chunking | 200 words, 50-word overlap | One complete idea per passage; overlap keeps cut sentences whole |
 | Text analyzer | OpenSearch `english` (lowercase, stemming, stopwords) | "costs" matches "cost" |
 | Query matching | BM25 `match`, OR | Natural-language questions contain words passages don't use |
@@ -175,19 +202,22 @@ Folders follow the pipeline stages in the diagrams above.
 ```
 finsearch/
 ├── config.py                # Shared settings: data paths, OpenSearch client, index name, model names
-├── docker-compose.yml       # OpenSearch + Dashboards (more services added later)
+├── docker-compose.yml       # OpenSearch + Dashboards + Redis
 ├── requirements.txt
 ├── CLAUDE.md                # Context for Claude Code
 │
 ├── ingestion/               # Offline 1: filing → passages
-│   ├── download.py          #   Download a 10-K from SEC EDGAR
+│   ├── download.py          #   Download 10-Ks from SEC EDGAR, write data/raw/manifest.csv
+│   ├── filings.py           #   Iterate over the filings in the manifest (--tickers / --years)
+│   ├── sections.py          #   Heading rules that locate Items 1, 1A, 7
 │   ├── extract_text.py      #   HTML → plain text
-│   ├── extract_sections.py  #   Plain text → Items 1, 1A, 7
+│   ├── extract_sections.py  #   Plain text → Items 1, 1A, 7 (+ sections_report.csv for review)
 │   └── chunk.py             #   Sections → passage records (JSON)
 │
 ├── indexing/                # Offline 2: passages → OpenSearch
+│   ├── embed.py             #   Embed passages once, cache to data/embeddings/
 │   ├── create_index.py      #   Create the index and mapping
-│   └── index_chunks.py      #   Embed passages and bulk-write them
+│   └── index_chunks.py      #   Bulk-write passages + vectors
 │
 ├── models/                  # Load a model and encode; no ranking logic
 │   ├── embeddings.py        #   Bi-encoder (bge-small): embed_passages / embed_query
@@ -200,15 +230,25 @@ finsearch/
 ├── rag/
 │   └── answer.py            # Retrieve → prompt → LLM → validate → return
 │
-├── api/                     # (Chris) FastAPI app + Redis cache
-├── frontend/                # (Chris) React app
-├── evaluation/              # (Werner) queries, labels, metrics
+├── api/
+│   ├── main.py              # FastAPI: GET /search, POST /ask, serves the web page
+│   └── cache.py             # Redis cache for reranked results and RAG answers
+├── frontend/
+│   └── index.html           # Single-page web demo
 │
-├── results/                 # Saved runs (demo output, evaluation numbers)
-└── data/                    # Generated
-    ├── raw/                 #   Downloaded HTML
+├── evaluation/
+│   ├── queries.json         # 30 test questions
+│   ├── run_queries.py       # Run every question through every method
+│   ├── build_judge_input.py # Pool and anonymize passages for the LLM judge
+│   ├── metrics.py           # nDCG@10, MRR, Recall@10, latency
+│   └── build_explorer.py    # results/explorer.html
+│
+├── results/                 # Evaluation outputs, cache latency, saved runs
+└── data/                    # Generated, not committed
+    ├── raw/                 #   Downloaded HTML + manifest.csv
     ├── text/                #   Plain text and extracted sections
-    └── chunks/              #   Passage records
+    ├── chunks/              #   Passage records
+    └── embeddings/          #   Cached passage vectors
 ```
 
 > [!TIP]
@@ -236,11 +276,11 @@ source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 3. Start OpenSearch
+### 3. Start OpenSearch and Redis
 
 ```bash
 docker compose up -d
-docker compose ps                 # both containers should show "Up"
+docker compose ps                 # opensearch, dashboards, redis should show "Up"
 ```
 
 - OpenSearch: http://localhost:9200
@@ -258,17 +298,18 @@ ollama pull qwen3:8b              # ~5GB; use qwen3:4b on a Mac with 8GB RAM
 Run in order. The first run downloads the embedding model.
 
 ```bash
-python -m ingestion.download
+export SEC_USER_AGENT="Your Name your.email@example.com"   # SEC requires a contact in the User-Agent
+python -m ingestion.download          # 15 companies × FY2023–2025 (--tickers / --years for a subset)
 python -m ingestion.extract_text
-python -m ingestion.extract_sections
+python -m ingestion.extract_sections  # then review data/text/sections_report.csv
 python -m ingestion.chunk
+python -m indexing.embed              # embeds new passages only; cached in data/embeddings/
 python -m indexing.create_index       # deletes and recreates the index
-python -m indexing.index_chunks       # embeds and writes all passages
+python -m indexing.index_chunks       # bulk-writes passages + vectors
 ```
 
-> [!NOTE]
-> The scripts currently process one filing (UnitedHealth FY2023); file names and company info
-> are set at the top of each `ingestion/` script, folders in `config.py`. Scaling to many filings is the next ingestion task.
+The ingestion and embedding steps skip filings and passages already processed, so re-running is
+cheap; `--force` redoes them.
 
 ### 6. Try it
 
@@ -287,8 +328,8 @@ return "I couldn't find this in the filings."
 python -m uvicorn api.main:app      # then open http://localhost:8000
 ```
 
-A single page (`frontend/index.html`) with search, a method switch, and cited answers. Filters
-and the React frontend are still to do.
+A single page (`frontend/index.html`) with search, a method switch (BM25 / dense / hybrid /
+rerank), and cited answers.
 
 **Cache (optional):** reranked results and RAG answers are cached in Redis (`REDIS_HOST`,
 `REDIS_PORT`; default `127.0.0.1:6379`) for 7 days. The `X-Cache` response header says `HIT`,
@@ -369,65 +410,31 @@ These formats connect the modules. Keep them stable so everyone can work in para
 
 ---
 
-## 🗺️ Work plan
+## 👥 Team
 
-### Werner: scale data + evaluation
-
-- [ ] Pick ~15 healthcare, pharma, and insurance companies × 3 fiscal years; batch-download through
-      the EDGAR submissions API (set a `User-Agent` with name and email; stay under 10 requests/s)
-- [ ] Generalize the scripts to loop over filings; add regex rules where section headings differ.
-      Flag sections shorter than 1,000 characters for manual review
-- [ ] Move embedding into its own step (e.g. `indexing/embed.py` → `chunks_embedded.json`) so re-indexing doesn't re-embed
-- [ ] Write 30–50 test questions mixing the three types above
-- [ ] Label relevant passages with an LLM judge over the pooled top 10 of all methods; hand-check
-      ~20 labels and report agreement
-- [ ] Compute nDCG@10, MRR, Recall@10 for BM25, dense, hybrid, hybrid + rerank. Optional extras:
-      chunk size 200 vs 400, citation faithfulness (does each cited passage support its sentence)
-
-### Chris: API + cache + frontend
-
-- [ ] FastAPI in `api/`:
-  - `GET /search?q=&method=&company=&year=&section=&size=` → search result JSON
-  - `POST /ask {"question": …}` → RAG answer JSON
-  - Call the existing functions in `search/retrieval.py`, `search/rerank.py`, `rag/answer.py`; don't reimplement retrieval
-- [ ] Redis cache in the API: key = method + normalized query + filters; cache RAG answers and
-      reranked results; record latency with and without cache
-- [ ] React in `frontend/`: search box, method switch, company/year/section filters, result list
-      with section labels, answer view with clickable citations. Start with mock JSON from the
-      contracts above
-
-### Allen: system integration + deployment
-
-- [ ] Docker Compose for the full system (OpenSearch, Redis, API, frontend; Ollama on the host)
-- [ ] One-command startup and setup docs
-- [ ] Deployment (target to be confirmed with the instructor)
-
-### Timeline
-
-| By | Milestone |
+| Member | Contribution |
 |---|---|
-| TBD | Team meeting: confirm owners and contracts |
-| TBD | Data scaled, chunking frozen |
-| TBD | API + frontend working against real data |
-| TBD | Evaluation results |
-| TBD | Full system in Docker Compose; final presentation |
+| Allen Liu | Core pipeline: first ingestion version, OpenSearch index and mapping, BM25 / dense / hybrid retrieval, cross-encoder reranking, RAG with citation checks, project structure |
+| Werner Hager | Scaled the corpus to 15 companies × 3 years (batch download, robust section finding, embedding cache); evaluation: test questions, LLM-judge pipeline, metrics, results explorer |
+| Chris Thornton | FastAPI service, Redis cache with latency measurements, web demo |
 
 ---
 
-## 🤝 Working together
+## ⚠️ Limitations and future work
 
-- Branch per task (`werner/scale-data`, `chris/api`), open a PR into `main`, one teammate reviews.
-- Never commit `data/`, `venv/`, `.env`, or model files.
-- Changing a decision in **Design decisions** or a format in **Data contracts**: post in the group
-  chat first.
-- Add new dependencies to `requirements.txt` in the same PR.
-
----
-
-## ⚠️ Known issues
-
-- One RAG answer cited a passage number that exists but doesn't support the sentence. The current
-  check only verifies the number is in range; faithfulness is checked in evaluation.
-- Section regex is tuned on UnitedHealth; other filings may use different heading formats.
-- Adjacent overlapping chunks (e.g. `_032`, `_033`, `_034`) often appear together in the top results.
-- `ollama serve` must be running before `rag/answer.py`; the first LLM answer takes ~10–25 s on a laptop.
+- **No company / year / section filters yet.** Questions search all filings at once, which suits
+  cross-company questions ("Which insurers reported rising medical costs?"). The index already
+  stores these as keyword fields, so filters are a small addition to the search queries and API.
+- **Citation faithfulness is not checked automatically.** The code verifies that each `[n]` points
+  to a passage that was given to the LLM, not that the passage supports the sentence.
+- **Declining unanswerable questions** is required by the prompt but its rate was not measured
+  over the 10 unanswerable test questions.
+- **Evaluation is LLM-judged** with pooled, forced rankings (see
+  [How relevance was judged](#-evaluation-results)); scores are lower bounds.
+- **Section finding is rule-based.** Headings that don't match the rules are flagged in
+  `sections_report.csv` for manual review rather than fixed automatically.
+- **Overlapping chunks** (e.g. `_032`, `_033`) can fill several top slots with near-duplicate text.
+- **Latency:** an uncached RAG answer is slow on CPU (~150 s with Qwen3 8B); a GPU or a hosted LLM
+  fixes this, and only `rag.answer.call_llm` would change.
+- **Deployment:** the API runs on the host; a Compose service for the API and a hosted deployment
+  are next steps.
